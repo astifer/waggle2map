@@ -1,10 +1,3 @@
-**English** · [Русский](README_RU.md)
-
-| [Overview](https://astifer.github.io/waggle2map/) | [Live demo](https://astifer.github.io/waggle2map/demo.html) | [Research 01](https://astifer.github.io/waggle2map/research-01.html) | [Research 02](https://astifer.github.io/waggle2map/research-02.html) | [Methods](https://astifer.github.io/waggle2map/methods.html) |
-| :---: | :---: | :---: | :---: | :---: |
-
-[Map of 20 hives · RU](https://astifer.github.io/waggle2map/map.html) · [Satellite viewer · RU](https://astifer.github.io/waggle2map/satellite.html)
-
 ![waggle2map — Can we find flowers by watching honeybees dance?](figures/cover.png)
 
 On April 18, 2017, honeybees at a hive in southeast England performed five recorded dances. Four pointed toward a strip of farmland about a kilometre south of the hive. The next day, a satellite passed overhead.
@@ -66,3 +59,15 @@ uv run --python 3.13 --with-requirements requirements-satellite.txt python scrip
 Dance observations from [Samuelson et al.](https://doi.org/10.1111/1365-2664.14011), distributed with [Palmer’s wagglefit archive](https://doi.org/10.5281/zenodo.13736476). Feeder data from [Schürch et al.](https://doi.org/10.7294/tnm4-9123). [Sentinel-2 L2A imagery](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) via Microsoft Planetary Computer.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/).
+
+## Links
+
+- [Русская версия](README_RU.md)
+- [Project overview](https://astifer.github.io/waggle2map/)
+- [Interactive demo with April and June imagery](https://astifer.github.io/waggle2map/demo.html)
+- [Finding flowering fields from honeybee dances](https://astifer.github.io/waggle2map/research-01.html)
+- [Checking the wagglefit distance calibration](https://astifer.github.io/waggle2map/research-02.html)
+- [Data and methods](https://astifer.github.io/waggle2map/methods.html)
+- [Dance observations (CSV)](data/observations.csv)
+- [Map of 20 hives (Russian)](https://astifer.github.io/waggle2map/map.html)
+- [Satellite viewer for 8 sites (Russian)](https://astifer.github.io/waggle2map/satellite.html)

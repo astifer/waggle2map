@@ -1,10 +1,3 @@
-[English](README.md) · **Русский**
-
-| [Обзор](https://astifer.github.io/waggle2map/?lang=ru) | [Демо](https://astifer.github.io/waggle2map/demo.html?lang=ru) | [Исследование 01](https://astifer.github.io/waggle2map/research-01.html?lang=ru) | [Исследование 02](https://astifer.github.io/waggle2map/research-02.html?lang=ru) | [Методика](https://astifer.github.io/waggle2map/methods.html?lang=ru) |
-| :---: | :---: | :---: | :---: | :---: |
-
-[Карта 20 ульев](https://astifer.github.io/waggle2map/map.html?lang=ru) · [Спутниковые снимки](https://astifer.github.io/waggle2map/satellite.html?lang=ru)
-
 ![waggle2map — Можно ли найти цветы по танцу пчелы?](figures/cover-ru.png)
 
 18 апреля 2017 года в одном из ульев на юго-востоке Англии исследователи записали пять пчелиных танцев. Четыре из них указывали на поля примерно в километре к югу от улья. На следующий день над этими полями пролетел спутник.
@@ -66,3 +59,15 @@ uv run --python 3.13 --with-requirements requirements-satellite.txt python scrip
 Наблюдения за танцами [Samuelson и соавторов](https://doi.org/10.1111/1365-2664.14011) взяты из [архива wagglefit Джо Палмера](https://doi.org/10.5281/zenodo.13736476). Данные о кормушках предоставили [Schürch и соавторы](https://doi.org/10.7294/tnm4-9123). [Снимки Sentinel-2 L2A](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) получены через Microsoft Planetary Computer.
 
 Картографические данные © [участники OpenStreetMap](https://www.openstreetmap.org/copyright), лицензия [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Подложка подготовлена с помощью [OpenFreeMap](https://openfreemap.org/) и [OpenMapTiles](https://openmaptiles.org/).
+
+## Ссылки
+
+- [English version](README.md)
+- [Обзор проекта](https://astifer.github.io/waggle2map/?lang=ru)
+- [Демо со снимками за апрель и июнь](https://astifer.github.io/waggle2map/demo.html?lang=ru)
+- [Как мы искали цветущие поля по танцам пчёл](https://astifer.github.io/waggle2map/research-01.html?lang=ru)
+- [Как мы проверяли формулу wagglefit](https://astifer.github.io/waggle2map/research-02.html?lang=ru)
+- [Данные и методика](https://astifer.github.io/waggle2map/methods.html?lang=ru)
+- [Наблюдения за танцами (CSV)](data/observations.csv)
+- [Карта 20 ульев](https://astifer.github.io/waggle2map/map.html?lang=ru)
+- [Спутниковые снимки 8 площадок](https://astifer.github.io/waggle2map/satellite.html?lang=ru)
