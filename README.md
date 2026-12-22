@@ -1,0 +1,61 @@
+**English** · [Русский](README_RU.md)
+
+![waggle2map — Can we find flowers by watching honeybees dance?](figures/cover.png)
+
+On April 18, 2017, honeybees at a hive in southeast England performed five recorded dances. Four pointed toward a strip of farmland about a kilometre south of the hive. The next day, a satellite passed overhead.
+
+**All four locations fell within 60 metres of yellow vegetation visible from space.** Cloud cover and other image gaps left too little of the area around the fifth location to score it.
+
+![The same four estimated destinations over Sentinel-2 imagery from April 19 and June 18, 2017.](figures/map.png)
+
+*The orange dots mark locations decoded from the April dances. The lines show bearings from hive BEL. The June image shows the same coordinates two months later. Contains modified Copernicus Sentinel data (2017).*
+
+## Would a random direction work just as well?
+
+A honeybee's waggle dance carries two clues. The angle of a waggle run indicates a direction relative to the sun. Its duration gives an estimate of distance. **waggle2map** turns those clues into coordinates and checks what a satellite saw nearby.
+
+We started with [2,827 dances from 20 hives](https://zenodo.org/records/13736476). For this first test, we focused on 452 spring dances from rural hives, where large flowering fields might be visible. We found suitable Sentinel-2 images within five days of 125 dances. After filtering out clouds, shadows and missing pixels around each estimated destination, 74 remained.
+
+We counted a match when a destination landed within 200 metres of a patch of yellow vegetation. Then we rotated each hive’s entire set of directions together, keeping the distances and the angles between dances intact.
+
+![Six of 74 dances matched, compared with 2.4% expected under random directions. Without BEL, two of 70 matched, compared with 0.6% expected.](figures/rates.png)
+
+**Six of 74 dances matched.** Random directions yielded an average of 1.76 matches. All six came from just two hives on two days. After removing BEL, the remaining two matches were consistent with chance (one-sided rotation test, *p* = 0.182, up from 0.041).
+
+## A few seconds can move a field
+
+The first version of our map used a published software package to convert seconds into kilometres. We checked that conversion against [859 dances for feeders at known distances](https://doi.org/10.7294/tnm4-9123) in Virginia. The median absolute error was 568 metres.
+
+We fitted a new line to the feeder data. Holding out one bee at a time reduced the median error to 63 metres. Changing the conversion also changed which estimates fell under clouds.
+
+| Distance model | Matches in England | Expected by chance |
+| --- | ---: | ---: |
+| [Original conversion](https://github.com/joseph-palmer/wagglefit/blob/v1.0.0/R/utils.R) | 2 of 68 | 1.00 |
+| Fitted to the Virginia feeders | 6 of 74 | 1.76 |
+
+The farthest feeder was 622 metres away. **Five of our six matches were beyond that range.** We still need to measure how well the conversion works on longer trips in England.
+
+## What would convince us?
+
+Satellite colour can help identify [mass flowering in crops such as oilseed rape](https://doi.org/10.1016/j.rse.2020.111660). A yellow patch alone cannot tell us which plant was flowering or whether a bee visited it. Many smaller food sources disappear inside a single 20-metre pixel.
+
+Our next test is to fix the distance model and detection thresholds in advance, then compare predictions with dated field surveys around new hives. The question is whether the result holds somewhere else.
+
+## Explore the evidence
+
+Download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[index.html](index.html)** to explore all 20 hives. Both views work offline.
+
+[Map guide (Russian)](GUIDE_RU.md) · [Study protocol (Russian)](SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
+
+To reproduce the satellite analysis from the included image windows, run the following commands with [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py
+uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/test_satellite.py
+```
+
+### Data and credits
+
+Dance observations from [Samuelson et al.](https://doi.org/10.1111/1365-2664.14011), distributed with [Palmer’s wagglefit archive](https://doi.org/10.5281/zenodo.13736476). Feeder data from [Schürch et al.](https://doi.org/10.7294/tnm4-9123). [Sentinel-2 L2A imagery](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) via Microsoft Planetary Computer.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/).

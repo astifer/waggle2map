@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цветение · BeeMaps</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="satellite.css">
+<header>
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><g transform="rotate(30 20 20)"><ellipse cx="20" cy="22" rx="8" ry="12" fill="#ffbb2c"/><path d="M12 19h16M13 25h14" stroke-width="4"/><path d="M18 11l-2-5m6 5 2-5"/><path d="M16 14C0-1-3 28 12 22ZM24 14C40-1 43 28 28 22Z" fill="#fff"/><circle cx="20" cy="12" r="4" fill="currentColor"/></g></svg>BeeMaps</div>
+ <nav><a href="index.html">Карта</a><a aria-current="page" href="satellite.html">Спутник</a><a href="#methods">Методика</a></nav>
+ <a class="download" href="data/satellite/matches.csv" download>Скачать CSV</a>
+</header>
+<main class="study">
+ <div class="heading">
+  <h1>Куда указывают пчёлы?</h1>
+  <p>Англия · апрель и май 2017 года · Sentinel-2</p>
+ </div>
+ <div class="explore">
+  <div class="photo">
+   <div id="stage">
+    <canvas id="sat" width="1100" height="1100" aria-label="Спутниковый снимок с направлением каждого танца и маской возможного цветения"></canvas>
+    <div class="switch" id="times"><button aria-pressed="true" id="spring">Снимок</button><button id="june">18 июня</button></div>
+    <div id="distance"></div>
+    <button id="extent">Весь снимок</button>
+   </div>
+   <div class="caption"><span>Содержит изменённые данные Copernicus Sentinel 2017</span><span>20 м / пиксель</span></div>
+  </div>
+  <div class="controls">
+   <label for="field">Улей и дата танцев</label>
+   <select id="field"></select>
+   <div class="sub" id="timing"></div>
+   <label for="model">Расстояние по танцу</label>
+   <select id="model"><option value="feeder">По кормушкам · Schürch</option><option value="wagglefit">Исходная карта · wagglefit</option></select>
+   <div class="toggles">
+    <label><input type="checkbox" id="mask" checked>Жёлтые участки и пропуски</label>
+    <label><input type="checkbox" id="directions" checked>Направления танцев</label>
+   </div>
+   <h2 id="visTitle"></h2><p id="local" class="sub"></p>
+   <label for="reading">Танец на снимке</label><select id="reading"></select>
+   <p class="sub" id="readingText"></p>
+   <div class="legend">
+    <span><i class="yellow"></i>Возможное цветение</span>
+    <span><i class="gray"></i>Нет данных или помехи</span>
+    <span><i class="yes"></i>До 200 м от участка</span>
+    <span><i class="no"></i>Дальше 200 м</span>
+    <span><i class="skip"></i>Точка исключена</span>
+   </div>
+   <p class="sub" id="later"></p>
+  </div>
+ </div>
+ <article id="results">
+  <h2>Как часто совпали точки</h2>
+  <p id="lead"></p>
+  <div class="summaryChart" id="chart"></div>
+  <p id="interpret"></p>
+  <div class="tableFrame"><table>
+   <thead><tr><th>Улей</th><th>Танцы</th><th>Снимок</th><th>Всего</th><th>Проверено</th><th>Попадания</th><th>Ожидалось</th></tr></thead>
+   <tbody id="siteList"></tbody>
+  </table></div>
+  <p class="sub">Выберите улей в таблице, чтобы увидеть снимок. В контроле расстояния остаются прежними, меняются только направления. Дробные значения показывают среднее число случайных совпадений.</p>
+ </article>
+ <article id="methods">
+  <h2>Что проверяли</h2>
+  <p>У 10 сельских ульев весной записали 452 танца с азимутом. Из 29 сеансов для 8 нашлись снимки в пределах пяти дней с пригодным покрытием хотя бы 70% круга радиусом 4,5 км. На них приходится 125 танцев. Для каждого сравнения исключены точки с помехами в радиусе 200 м. Разные формулы могут приводить к разным исключениям.</p>
+  <p>Крупное скопление жёлтых пикселей на растительности может указывать на массовое цветение. Отдельные цветы, сады и многие другие источники корма здесь не видны. Поэтому доля совпадений не измеряет точность пчелиной навигации. Проверка сопоставляет наблюдения с близкими по времени снимками, включая снимки до даты танца.</p>
+  <p>Новая формула построена по <a href="https://doi.org/10.7294/tnm4-9123">859 танцам с известными расстояниями в Виргинии</a>. Медианная абсолютная ошибка при исключении по одной пчеле составила 63 м, у исходной формулы на этих же данных — 568 м. Английские расстояния до цветов неизвестны. Только 18 из 74 проверенных точек новой модели попали в диапазон кормушек 55–622 м. Из них совпала одна.</p>
+  <p>Значения p исследовательские. В каждом из 9 999 испытаний поворачивали весь набор направлений отдельного улья на один случайный угол. Это сохраняет группы похожих танцев. Вклад в различие со случайными направлениями дали только BEL и SOM.</p>
+  <p><a href="SATELLITE.md">Протокол и ограничения</a> · <a href="data/satellite/report.json" download>Числовые результаты</a> · <a href="data/satellite/scenes.json" download>Все сцены и пропуски</a></p>
+ </article>
+</main>
+<script src="data/satellite/report.js"></script><script src="satellite.js"></script>
+</html>
