@@ -1,4 +1,7 @@
-![waggle2map — Can we find flowers by watching honeybees dance?](figures/cover.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="figures/cover.png">
+  <img src="figures/cover-en.gif" alt="waggle2map — Can we find flowers by watching honeybees dance?" width="100%">
+</picture>
 
 On April 18, 2017, honeybees at a hive in southeast England performed five recorded dances. Four pointed toward a strip of farmland about a kilometre south of the hive. The next day, a satellite passed overhead.
 

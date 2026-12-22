@@ -1,4 +1,7 @@
-![waggle2map — Можно ли найти цветы по танцу пчелы?](figures/cover-ru.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="figures/cover-ru.png">
+  <img src="figures/cover-ru.gif" alt="waggle2map — Можно ли найти цветы по танцу пчелы?" width="100%">
+</picture>
 
 18 апреля 2017 года в одном из ульев на юго-востоке Англии исследователи записали пять пчелиных танцев. Четыре из них указывали на поля примерно в километре к югу от улья. На следующий день над этими полями пролетел спутник.
 
