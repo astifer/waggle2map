@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ru="Что добавляет спутник? · waggle2map">Does a satellite help? · waggle2map</title>
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+<link rel="stylesheet" href="journal/landscape.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main class="story">
+<div class="kicker">Research 06 &nbsp; / &nbsp; Virginia &nbsp; · &nbsp; 2017</div>
+<h1 class="en">Does a satellite help?</h1><h1 class="ru">Что добавляет спутник?</h1>
+<p class="intro en">The previous few dances cut the median miss by 14.8 metres. Giving greener patches more weight added 1.4 metres back.</p>
+<p class="intro ru">Предыдущие танцы сократили медианный промах на 14,8 м. Когда мы дали более зелёным участкам больший вес, промах вырос на 1,4 м.</p>
+<figure>
+<div class="lab">
+<div class="controls">
+<label><span class="en">Date of dance</span><span class="ru">Дата танца</span><select id="day"></select></label>
+<label><span class="en">Model</span><span class="ru">Модель</span><select id="model"></select></label>
+<label><span class="en">Layer</span><span class="ru">Слой</span><select id="layer"><option value="rgb">Sentinel-2 · RGB</option><option value="ndvi">Sentinel-2 · NDVI</option></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div><strong id="single"></strong><span class="en">single dance</span><span class="ru">один танец</span></div>
+<div><strong id="history"></strong><span class="en">with history</span><span class="ru">с историей</span></div>
+<div><strong id="combined"></strong><span class="en">history + satellite</span><span class="ru">история и спутник</span></div>
+</div>
+<canvas id="plot" role="img"></canvas>
+<div class="legend"><span><i>⬢</i> <span class="en">Hive</span><span class="ru">Улей</span></span><span><i>⊕</i> <span class="en">Feeder</span><span class="ru">Кормушка</span></span><span><i>◆</i> <span class="en">Prediction</span><span class="ru">Прогноз</span></span><span><i>○</i> <span class="en">Before image</span><span class="ru">До снимка</span></span><button id="save">↓ PNG</button></div>
+<div class="inspect"><label for="row" id="record"></label><input id="row" type="range" min="0" step="1" value="0"><output id="miss" for="row"></output></div>
+<div id="note"></div>
+</div>
+<figcaption class="en">Use the slider to browse all 859 dances. The dashed line from the prediction to the feeder measures the miss. The image is a mosaic of earlier clear pixels. NDVI shows greener vegetation in darker green. Grey areas have no usable data. Contains modified Copernicus Sentinel data (2017).</figcaption>
+<figcaption class="ru">Ползунок позволяет просмотреть все 859 танцев по дням. Пунктир соединяет прогноз с кормушкой. На карте собраны пиксели более ранних снимков без облаков. На слое NDVI более тёмная зелень означает более высокий индекс растительности. Серым отмечены пропуски. Использованы обработанные данные Copernicus Sentinel за 2017 год.</figcaption>
+</figure>
+<h2 class="en">Four predictions for each dance</h2><h2 class="ru">Четыре прогноза для каждого танца</h2>
+<p class="en">In Virginia, researchers trained bees to visit a syrup feeder placed at nine different locations. For each prediction we excluded the entire test hive and the target position from training. We scored the distance to the known feeder. We do not know the location of a flower visited by a wild-foraging bee.</p>
+<p class="ru">В Виргинии исследователи приучали пчёл летать к кормушке с сиропом. За время опыта её ставили в девяти местах. Для каждого прогноза мы исключали из обучения весь проверяемый улей и позицию кормушки. Промах считали до известной кормушки. Данных о посадках на конкретные цветы в этой проверке нет.</p>
+<div class="scores"><table>
+<thead><tr><th><span class="en">Inputs</span><span class="ru">Данные</span></th><th><span class="en">Median</span><span class="ru">Медиана</span></th><th><span class="en">Mean</span><span class="ru">Среднее</span></th><th>≤ 100 <span class="en">m</span><span class="ru">м</span></th></tr></thead>
+<tbody id="scores"></tbody></table></div>
+<p class="en">The history model averaged the current estimate with up to four earlier signals in the same hive over ten minutes. In this experiment, each such window contained just one feeder location. A natural hive can advertise several sources at once.</p>
+<p class="ru">Мы усреднили текущий прогноз и до четырёх предыдущих из того же улья за десять минут. В этом опыте внутри каждого такого окна пчёлы указывали на одну кормушку. В природе они могут одновременно рекламировать несколько мест.</p>
+<h2 class="en">Greener is a guess</h2><h2 class="ru">Почему зелень не помогла?</h2>
+<p class="en">We gave nearby pixels more weight when their vegetation index was higher. This moved the estimate closer to the feeder in 329 cases and farther away in 514. In 16 cases coverage was insufficient and we kept the history estimate. At seven of the nine locations the mean error increased.</p>
+<p class="ru">Мы повысили вес соседних пикселей с более высоким индексом растительности. В 329 случаях прогноз приблизился к цели, в 514 отдалился. Ещё для 16 танцев не хватило видимых пикселей, и прогноз оставили прежним. На семи из девяти позиций средний промах вырос.</p>
+<p class="en">Greenness tells us little about where researchers placed syrup. A yellow-colour index lowered the median by just 0.3 m. Rotating the greenness map by 270° around the hive did even better, despite deliberately misaligning the image. These checks give us little reason to trust that small gain.</p>
+<p class="ru">По зелени трудно понять, где исследователи поставили сироп. Индекс желтизны сократил медианный промах всего на 0,3 м. Даже намеренно повёрнутая вокруг улья на 270° карта зелёности дала результат лучше. Доверять такому небольшому выигрышу пока рано.</p>
+<h2 class="en">What a field test would need</h2><h2 class="ru">Что нужно для проверки на цветах</h2>
+<p class="en">We need an independently observed visit, matched to a dated dance by the same bee, with hive and flower coordinates. The French dataset below derives coordinates from the dances. The German experiment verified feeder visits but does not provide timestamps in the paired run sheets. Neither supplies the missing check on naturally visited flowers.</p>
+<p class="ru">Нужно связать время танца меченой пчелы с независимым наблюдением её визита и знать координаты улья и растения. Во французском наборе координаты вычислены из танцев. В немецком эксперименте визиты к кормушкам подтверждали, но в таблицах пробегов нет времени каждого наблюдения. Вопрос о естественных источниках остаётся открытым.</p>
+<div class="actions"><a href="https://doi.org/10.7294/tnm4-9123">Virginia ↗</a><a href="https://doi.org/10.5281/zenodo.10590029">France ↗</a><a href="https://doi.org/10.1007/s00265-025-03593-5">Germany ↗</a><a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a">Sentinel-2 ↗</a><a href="research/landscape/README.md"><span class="en">Methods</span><span class="ru">Методика</span></a><a href="research/landscape/predictions.csv" download>CSV</a></div>
+</main>
+<script src="research/landscape/view.js"></script>
+<script src="journal/landscape.js"></script>
+</body>
+</html>

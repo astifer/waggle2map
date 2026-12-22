@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ru="Танцы и цветущие участки · waggle2map">Dances and flower surveys · waggle2map</title>
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+<link rel="stylesheet" href="journal/field.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main class="story field">
+<p class="eyebrow"><span class="ru">Исследование 03 · Дания и Португалия</span><span class="en">Research 03 · Denmark and Portugal</span></p>
+<h1 class="ru">Куда указывают пчёлы и где нашли цветы?</h1>
+<h1 class="en">Do bee dances point to flowers on the ground?</h1>
+<p class="intro ru">В среднем 16,9% расчётных точек оказались в пределах 200 м от цветов, отмеченных ботаниками. При случайном повороте направлений ожидалось 16,4%. Убедительного преимущества у танцев мы не нашли.</p>
+<p class="intro en">An estimated 16.9% of destinations fell within 200 m of a flower record. Rotating the directions at random gave 16.4%. We found no clear advantage for the dances.</p>
+<section class="atlas" aria-label="Field atlas">
+<canvas id="map" width="1600" height="1600" role="img" aria-describedby="summary"></canvas>
+<div class="panel">
+<div class="picker">
+<div id="country"></div><h2 id="place"></h2>
+<div class="controls"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div>
+<div id="n" aria-live="polite"></div>
+</div>
+<div id="summary">
+<div class="key"><span></span></div>
+<div class="layers"><label><input type="checkbox" id="showPlants" checked><span class="ru">Цветение</span><span class="en">Flower records</span></label>
+<label><input type="checkbox" id="showDances"><span class="ru">Точки танцев</span><span class="en">Dance estimates</span></label></div>
+<p id="survey"></p><p id="mass"></p>
+<div class="measure"><strong class="ru">Вероятность в радиусе 200 м от цветов</strong><strong class="en">Map probability within 200 m of flowers</strong>
+<div class="barline"><div><span class="ru">По танцам</span><span class="en">Dances</span></div><i><b id="b1"></b></i><span id="v1"></span></div>
+<div class="barline output"><div><span class="ru">Случайно</span><span class="en">Rotations</span></div><i><b id="b2"></b></i><span id="v2"></span></div>
+</div>
+<a id="save" class="save" download><span class="en">Save map ↓ PNG</span><span class="ru">Скачать карту ↓ PNG</span></a>
+</div>
+</div>
+</section>
+<h2 class="ru">Что показывает карта</h2><h2 class="en">Reading the maps</h2>
+<p class="ru">Чем темнее рыжая область, тем больше расчётных мест кормления попадает туда с учётом неопределённости. Зелёные кружки показывают, где ботаники отметили цветение. Чем крупнее кружок, тем выше оценка обилия. Данные ботаников не участвуют в построении прогноза.</p>
+<p class="en">Darker rust shows where more estimated destinations fall after allowing for uncertainty. Green circles show independent flower records. Larger circles indicate higher abundance. The model does not see the botanical survey.</p>
+<p class="ru">Каждый танец даёт облако из 4 096 возможных точек. Мы задали разброс угла 15° и дальности 25%, минимум 75 м. Это предположения модели. Визиты отдельных пчёл никто не отслеживал. В видимой части карт на зоны в пределах 200 м от записей ботаников пришлось <b>18,7%</b> вероятности против <b>18,4%</b> при поворотах (p = 0,424).</p>
+<p class="en">Each dance contributes 4,096 possible locations. We assumed a 15° angular standard deviation and a distance standard deviation of 25%, at least 75 m. These are modelling assumptions. Individual visits were not tracked. Within the displayed area, <b>18.7%</b> of probability mass fell within 200 m of flower records versus <b>18.4%</b> under rotations (p = 0.424).</p>
+<h2 class="ru">Три проверки</h2><h2 class="en">Three tests</h2>
+<div class="table-wrap" id="testTable"></div>
+<p class="ru">Сопоставили 657 танцев с обследованиями на трёх пасеках за 13 дней наблюдений. Для каждого дня взяли среднее по танцам, затем уравняли веса дней внутри пасеки и самих пасек. При случайном повороте сохраняли дальности и взаимные углы всех танцев каждой пасеки.</p>
+<p class="en">We matched 657 dances on 13 observation days across three apiaries. We averaged within days, then weighted days equally within each apiary and apiaries equally overall. Each rotation preserved distances and all relative angles at a site.</p>
+<p class="ru">Направление проверяли в секторе ±22,5° вокруг участков с высшей оценкой обилия. Таких дней было семь. Для девяти дней можно было сравнить ранги обилия и числа танцев в радиусе 200 м от каждой записи. Ни одна проверка не показала устойчивого преимущества.</p>
+<p class="en">On seven days, we could test alignment within ±22.5° of a top-abundance record. On nine days, we could rank recorded locations by flower abundance and by the number of dance estimates within 200 m. None of the three tests showed a reliable advantage.</p>
+<h2 class="ru">Что видно по странам</h2><h2 class="en">Results by country</h2>
+<p class="ru">В Дании в пределах 200 м от цветения оказалось 7,3% точек против 7,1% при поворотах. В Португалии — 36,0% против 34,8%. Там обследовали больше точек рядом с ульем. Высокая доля совпадений сохраняется и при случайном выборе направления.</p>
+<p class="en">In Denmark 7.3% of estimates fell within 200 m of a flower record versus 7.1% under rotations. In Portugal the figures were 36.0% and 34.8%. The Portuguese site had more nearby recorded locations. Rotations there also produced frequent matches.</p>
+<p class="ru">При простом подсчёте совпали 124 из 657 точек (18,9% против 18,2%). Один день в Foulum дал 212 танцев, поэтому мы отдельно усредняли результаты по дням и пасекам.</p>
+<p class="en">Pooling individual records gives 124 of 657 matches (18.9% versus 18.2%). One day in Foulum supplied 212 dances, which is why the main analysis weights days and sites separately.</p>
+<h2 class="ru">Насколько устойчив результат?</h2><h2 class="en">How robust is this?</h2>
+<p class="ru">Если оставить только первый километр вокруг улья, доля совпадений растёт до 27,2% против 21,0% (p = 0,041). Это дополнительная метрика в одном из 14 вариантов проверки. При основном радиусе 1,5 км эффект почти исчезает. Для подтверждения нужна новая выборка.</p>
+<p class="en">Restricting the study to the first kilometre gives 27.2% versus 21.0% (p = 0.041). This is a secondary metric in one of 14 sensitivity checks. The difference nearly disappears at the main 1.5 km radius. A fresh sample is needed to test it.</p>
+<p class="ru">Ботаники записывали цветущие растения. Пропуск на карте может означать, что участок не обследовали. Для части полей дана только одна координата. Цветы могли находиться ближе к пчёлам, чем показано на карте.</p>
+<p class="en">The survey lists flowering plants. A blank area can be unsurveyed. Some fields have just one recorded location. The actual flowers may be closer than that reference point.</p>
+<details><summary><span class="ru">Единицы измерения и отбор</span><span class="en">Units and exclusions</span></summary>
+<p class="ru">Из 769 строк исключили 37 с датой 2018 года и 75 за пределами 1,5 км. Использовали ближайшее обследование в пределах семи дней. В описании указаны градусы, но числа и графики отчёта лучше согласуются с радианами. Взяли готовое направление и перевели длительность в километры по формуле (t − 0,17) / 1,38. Интерпретация длительности сомнительна, поэтому проверили и другие варианты. Это реконструкция.</p>
+<p class="en">Of 769 rows, 37 were dated 2018 and 75 fell outside 1.5 km. We matched the nearest survey within seven days. The dictionary specifies degrees but the stored angles and published maps support radians. We used the supplied direction and converted duration to kilometres via (t − 0.17) / 1.38. The duration field is ambiguous, so we checked alternative interpretations. These maps are reconstructions.</p>
+</details>
+<p><a href="https://doi.org/10.5281/zenodo.5148318">Dupont et al. · MUST-B</a> · <a href="https://www.efsa.europa.eu/sites/default/files/2021-07/en6695.pdf">EFSA (2021)</a> · <a href="research/field/sessions.csv">CSV</a> · <a href="research/field/README.md"><span class="ru">Расчёты</span><span class="en">Analysis</span></a></p>
+</main>
+<script src="research/field/maps.js"></script>
+<script src="journal/field.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+# Research 04 • Evaluation design
+
+Exploratory analysis. Set after inspecting the two source layouts, direction coverage, coordinate consistency and earlier Research 02 distance errors, before scoring the new 2D predictions. Not a preregistration.
+
+- Predict an advertised location from the hive. Score Euclidean miss in metres. Primary summary is the median across rows within each study. Also show means, P90, hit fractions at 50, 100 and 200 m and per-station results. Never pool studies. No inferred flight path.
+- Train separately by study. Hold out one entire feeder at a time, across all hives. No ID, time, true range, geography or absolute angle in distance models. Preserve observed bearing. Also check Virginia holding out both the target and all bees with that target, and both target and hive.
+- Virginia. One row per dance. Use hive and feeder easting/northing and derive heading from MeanAngle + azimuth. Reference = max(0,(t − 0.17) / 1.38) km. This published calibration overlaps Virginia. Compare with direct linear distance regression and regularised piecewise linear regression with knots at training quartiles. A local control replaces bearing with mean direction to other stations.
+- Germany. One row per waggle run. Use GPS coordinates in Methods and count plus direction recovered by differencing paired S1 projections at two scales. Reference = 60 m per waggle, a descriptive choice informed by the paper. Fit a through-origin line and a regularised quadratic through zero. Re-evaluate with the stated Methods ranges and bearings. Also check the common F6 subset if identifiable.
+- Additional experiment. Compare a single linear prediction with the mean of five predictions sampled from the same held-out target, distinct bees in Virginia. This assumes the group is already known, and measures what averaging could do under that condition. No model selection on these groups.
+
+## Follow-up after seeing the first comparisons
+
+The grouped scenario uses true station membership. Test a label-free version in Virginia, where date/time is available and feeders changed during a day. For each target × hive, train the line excluding both the station and hive. Use that same line for the current dance and up to four strictly earlier dances in the same hive in the preceding ten minutes. Average available vectors, including the current one. No feeder ID used to pick neighbours. Keep all rows including cold starts. Inspect windows crossing feeder changes and repeat with 5 and 20 minutes. The feeder schedule may help this estimator and is not representative of natural foraging.

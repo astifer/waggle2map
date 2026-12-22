@@ -42,7 +42,13 @@ The farthest feeder was 622 metres away. **Five of our six matches were beyond t
 
 Satellite colour can help identify [mass flowering in crops such as oilseed rape](https://doi.org/10.1016/j.rse.2020.111660). A yellow patch alone cannot tell us which plant was flowering or whether a bee visited it. Many smaller food sources disappear inside a single 20-metre pixel.
 
-Our next test is to fix the distance model and detection thresholds in advance, then compare predictions with dated field surveys around new hives. The question is whether the result holds somewhere else.
+In [Research 03](research/field/README.md), we matched 657 dances in Denmark and Portugal to field surveys. With equal weights for sites and for days within each site, 16.9% of estimated destinations were within 200 m of a flower record versus 16.4% under random rotations. None of three tests showed a clear advantage.
+
+In [Research 04](research/targets/README.md), we tested predictions against known feeder coordinates. Across 859 dances in Virginia, the median miss was 87 m. A nonlinear model saved just 1.4 m. We tested 2,403 individual waggle runs in Germany separately.
+
+In [Research 05](research/sources/README.md), we mixed Virginia dances and withheld both the number and locations of feeders. The best of four methods recovered the full map in 13 of 180 multi-target mixtures with a tolerance of 100 m per target.
+
+In [Research 06](research/landscape/README.md), hive history cut the median miss from 91.5 to 76.7 m. Adding Sentinel-2 greenness brought it to 78.1 m. We measured errors against syrup feeders. Visits to individual flowers remain unverified.
 
 ## Explore the evidence
 
@@ -70,6 +76,10 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 - [Interactive demo with April and June imagery](https://astifer.github.io/waggle2map/demo.html)
 - [Finding flowering fields from honeybee dances](https://astifer.github.io/waggle2map/research-01.html)
 - [Checking the wagglefit distance calibration](https://astifer.github.io/waggle2map/research-02.html)
+- [Dances and flower surveys in Denmark and Portugal · 13 maps](https://astifer.github.io/waggle2map/research-03.html)
+- [Error in metres · 13 feeder positions](https://astifer.github.io/waggle2map/research-04.html)
+- [Counting and locating hidden feeders](https://astifer.github.io/waggle2map/research-05.html)
+- [Dances, hive history and Sentinel-2](https://astifer.github.io/waggle2map/research-06.html)
 - [Data and methods](https://astifer.github.io/waggle2map/methods.html)
 - [Dance observations (CSV)](data/observations.csv)
 - [Map of 20 hives (Russian)](https://astifer.github.io/waggle2map/map.html)

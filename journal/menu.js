@@ -12,6 +12,10 @@
     ['demo.html', 'Live demo', 'Демо'],
     ['research-01.html', 'Research 01', 'Исследование 01'],
     ['research-02.html', 'Research 02', 'Исследование 02'],
+    ['research-03.html', 'Research 03', 'Исследование 03'],
+    ['research-04.html', 'Research 04', 'Исследование 04'],
+    ['research-05.html', 'Research 05', 'Исследование 05'],
+    ['research-06.html', 'Research 06', 'Исследование 06'],
     ['methods.html', 'Methods', 'Методика'],
     ['map.html', 'Map', 'Карта'],
     ['satellite.html', 'Satellite', 'Спутник']

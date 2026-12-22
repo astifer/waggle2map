@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ru="Сколько здесь кормушек? · waggle2map">How many feeders are out there? · waggle2map</title>
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+<link rel="stylesheet" href="journal/sources.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main class="story">
+<div class="kicker">Research 05 &nbsp; / &nbsp; <span class="en">Collective signals</span><span class="ru">Коллективные сигналы</span></div>
+<h1 class="en">How many feeders are out there?</h1><h1 class="ru">Сколько здесь кормушек?</h1>
+<p class="intro en">We gave four models the dances and hid the number and positions of the feeders. Of 180 simulated mixtures with multiple targets, the best full recovery count was 13.</p>
+<p class="intro ru">Мы дали четырём моделям записи танцев, скрыв число и координаты кормушек. В 180 смоделированных смесях с несколькими целями лучший результат составил 13 полностью восстановленных карт.</p>
+<figure>
+<div class="lab">
+<div class="controls">
+<label><span class="en">Experiment</span><span class="ru">Эксперимент</span><select id="suite"></select></label>
+<label><span class="en">Case</span><span class="ru">Пример</span><select id="scene"></select></label>
+<label><span class="en">Method</span><span class="ru">Метод</span><select id="model"></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div><strong id="found"></strong><span class="en">predicted</span><span class="ru">прогноз</span></div>
+<div><strong id="known"></strong><span class="en">actual</span><span class="ru">в реальности</span></div>
+<div><strong id="hits"></strong><span class="en">matched within 100 m</span><span class="ru">совпало в пределах 100 м</span></div>
+</div>
+<canvas id="plot" role="img"></canvas>
+<div class="legend">
+<span><i>⬢</i> <span class="en">Hive</span><span class="ru">Улей</span></span>
+<span><i>●</i> <span class="en">Signals</span><span class="ru">Сигналы</span></span>
+<span><i>◆</i> <span class="en">Predictions</span><span class="ru">Прогнозы</span></span>
+<label><input type="checkbox" id="reveal" checked> <span class="en">Show targets</span><span class="ru">Показать цели</span></label>
+<button id="save">↓ PNG</button></div>
+<div id="note"></div>
+<details><summary><span class="en">Coordinates relative to the hive</span><span class="ru">Координаты относительно улья</span></summary><div id="positions"></div></details>
+</div>
+<figcaption class="en">Case 055 is a selected success. Switch to the next case to see how two clouds can merge. Green circles extend 100 m from each target. Lines show one-to-one matches. North is up. Each view uses its own scale.</figcaption>
+<figcaption class="ru">Для старта выбрали удачный пример 055. В соседних примерах видно, как две цели сливаются в одну. Зелёные круги имеют радиус 100 м, пунктир соединяет совпавшие пары. Север сверху. Масштаб меняется от карты к карте.</figcaption>
+</figure>
+<h2 class="en">One easy way to look accurate</h2><h2 class="ru">Как одна точка улучшает статистику</h2>
+<p class="en">We built 240 mixtures of 18 real dances from Virginia. Each used one hive and one to four advertised locations. We mixed the records and simulated timestamps. An algorithm always returning the centre of the cloud would recover 51 of 240 maps, all with just one target. So we looked separately at the 180 harder cases.</p>
+<p class="ru">Мы составили 240 смесей по 18 реальных танцев из Виргинии. В каждой смеси один улей и от одной до четырёх целей. Записи перемешали, время смоделировали. Если всегда ставить одну точку в центр облака, можно угадать 51 карту из 240. Все 51 — с одной целью. Поэтому отдельно разобрали 180 случаев с несколькими кормушками.</p>
+<div class="scores">
+<table>
+<thead><tr><th><span class="en">Method</span><span class="ru">Метод</span></th><th><span class="en">Count</span><span class="ru">Число</span></th><th><span class="en">Full map</span><span class="ru">Вся карта</span></th><th><span class="en">Loss</span><span class="ru">Потери</span></th></tr></thead>
+<tbody><tr><td><span class="en">Bayesian hierarchy</span><span class="ru">Байесовская модель</span></td><td>20</td><td>13</td><td>130</td></tr>
+<tr><td><span class="en">Gaussian mixture</span><span class="ru">Смесь гауссиан</span></td><td>17</td><td>12</td><td>132</td></tr>
+<tr><td><span class="en">Time gaps</span><span class="ru">Паузы в танцах</span></td><td>1</td><td>0</td><td>153</td></tr>
+<tr><td><span class="en">Probability peaks</span><span class="ru">Пики вероятности</span></td><td>23</td><td>12</td><td>126</td></tr>
+<tr><td><span class="en">One point</span><span class="ru">Одна точка</span></td><td>0</td><td>0</td><td>153</td></tr></tbody>
+</table>
+<p class="en">Out of 180 mixtures. Full recovery requires one prediction per feeder within 100 m, with no extra predictions. Mean OSPA loss in metres caps each miss at 200 m and penalises missing and extra points. Lower is better.</p>
+<p class="ru">Из 180 смесей. Для полного успеха каждой цели нужна своя точка в радиусе 100 м, без лишних прогнозов. Средние потери OSPA в метрах учитывают промахи, пропуски и лишние точки со штрафом до 200 м. Чем меньше, тем лучше.</p>
+</div>
+<h2 class="en">What if the bees flew in different directions?</h2><h2 class="ru">А если развести кормушки по разным сторонам?</h2>
+<p class="en">Virginia’s nine locations sit within a narrow sector east of the hives. The Bayesian model recovered both targets in 13 of 32 pairs separated by more than 200 m, and in none of 28 closer pairs. No method fully recovered three or four targets in the 18-dance mixtures.</p>
+<p class="ru">Девять позиций в Виргинии лежат в узком секторе к востоку от ульев. Байесовская модель восстановила обе кормушки в 13 из 32 случаев, когда они находились дальше 200 м друг от друга. Из 28 более близких пар она не восстановила ни одной. В смесях из 18 танцев ни один метод не восстановил полностью три или четыре цели.</p>
+<p class="en">In an additional simulation we rotated each target by a random angle around the hive along with all of its signals. Every individual error stayed the same. Probability peaks recovered 37 of 180 maps instead of 12. Use the paired view to switch between the same records before and after rotation.</p>
+<p class="ru">В дополнительной симуляции мы повернули каждую цель вокруг улья на случайный угол вместе со всеми её сигналами. Ошибка каждого танца сохранилась. Метод поиска пиков восстановил 37 карт из 180 вместо 12. В меню можно переключаться между исходной и повёрнутой версиями одного примера.</p>
+<h2 class="en">A clock can give away the answer</h2><h2 class="ru">Как расписание выдаёт ответ</h2>
+<p class="en">On the 11 original hive-days, the 20-minute rule got the count right four times and the entire map twice. At 30 minutes those figures rose to ten and seven. After shuffling dances among the original timestamps the 30-minute rule still got ten counts and eight maps right. The feeders moved in stages, the breaks were long and some stations were closer together than the scoring radius.</p>
+<p class="ru">На 11 исходных днях наблюдений порог паузы в 20 минут дал четыре верных количества и две полные карты. При пороге 30 минут — десять и семь. После перемешивания записей между исходными моментами времени при том же пороге получили десять верных количеств и восемь полных карт. Кормушку переставляли с большими паузами, а некоторые позиции ближе друг к другу, чем радиус зачёта.</p>
+<p class="en">In a German stress test, the peak method counted correctly in 16 of 40 multi-target mixtures. No method fully recovered a map within 100 m. These are individual waggle runs with a different distance signal. Neither dataset validates simultaneous feeder discovery in the wild.</p>
+<p class="ru">В Германии метод пиков угадал число целей в 16 из 40 смесей с несколькими кормушками. Полностью в пределах 100 м карту не восстановил ни один метод. Здесь использованы отдельные пробеги с другим сигналом дальности. Оба набора оставляют открытым вопрос об одновременном поиске разных источников в природе.</p>
+<div class="actions"><a href="https://doi.org/10.7294/tnm4-9123">Schürch et al. ↗</a><a href="https://doi.org/10.1007/s00265-025-03593-5">Wang et al. ↗</a><a href="research/sources/README.md"><span class="en">Methods</span><span class="ru">Методика</span></a><a href="research/sources/scores.csv" download><span class="en">Scores</span><span class="ru">Оценки</span> CSV</a><a href="research/sources/coordinates.csv" download><span class="en">Coordinates</span><span class="ru">Координаты</span> CSV</a></div>
+</main>
+<script src="research/sources/scenes.js"></script>
+<script src="journal/sources.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ru="Как далеко от кормушки? · waggle2map">How far off is a bee dance? · waggle2map</title>
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+<link rel="stylesheet" href="journal/targets.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main class="story">
+<div class="kicker">Research 04 &nbsp; / &nbsp; <span class="en">Feeder trials</span><span class="ru">Эксперименты с кормушками</span></div>
+<h1><span class="en">How far off is a bee dance?</span><span class="ru">Как далеко от кормушки?</span></h1>
+<p class="intro en">We hid one feeder at a time and tried to find it from the dances. In Virginia, half of our estimates landed within 87 metres of the target.</p>
+<p class="intro ru">Мы по очереди скрывали каждую кормушку и пытались найти её по танцам. В Виргинии половина прогнозов оказалась в пределах 87 метров от цели.</p>
+<figure>
+<div class="lab">
+<div class="controls">
+<label><span class="en">Feeder</span><span class="ru">Кормушка</span><select id="station"></select></label>
+<label><span class="en">Decoder</span><span class="ru">Модель</span><select id="model"></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div><strong id="mid"></strong><span class="en">median miss</span><span class="ru">медианный промах</span></div>
+<div><strong id="rate"></strong><span class="en">within 100 m</span><span class="ru">в пределах 100 м</span></div>
+<div><strong id="n"></strong><span id="unit"></span></div>
+</div>
+<canvas id="plot" role="img"></canvas>
+<div class="legend"><span><i>⬢</i> <span class="en">Hive</span><span class="ru">Улей</span></span><span><i>⊕</i> <span class="en">Feeder</span><span class="ru">Кормушка</span></span><span><i>●</i> <span class="en">Estimates</span><span class="ru">Прогнозы</span></span><button id="save">↓ PNG</button></div>
+<div class="inspect"><label for="row" id="record"></label><input id="row" type="range" min="0" step="1" value="0"><output id="miss" for="row"></output></div>
+</div>
+<figcaption class="en">Move the slider to inspect one prediction. The dashed line measures the miss. The shaded circle spans 100 m from the feeder. Each plot uses a local grid with north up. Virginia hives are aligned at the origin, so their target offsets differ by a few metres. Ranges in the menu are means.</figcaption>
+<figcaption class="ru">Двигайте ползунок, чтобы разобрать один прогноз. Пунктир показывает промах, зелёный круг — радиус 100 м. Север сверху. Начало координат у каждого улья своё, поэтому центры кормушки в Виргинии расходятся на несколько метров. В меню указана средняя дальность.</figcaption>
+</figure>
+<h2 class="en">A bend in the curve saved 1.4 metres</h2><h2 class="ru">Изгиб кривой сэкономил 1,4 метра</h2>
+<p class="en">In Virginia, 73 marked bees made 859 dances for nine feeder positions. We used the dance angle and solar azimuth for direction and fitted distance to waggle duration. Each test left every dance for that feeder out of training. We measured the straight-line gap between the predicted point and the feeder. We do not know the flight path.</p>
+<p class="ru">В Виргинии 73 меченые пчелы исполнили 859 танцев для девяти положений кормушки. Направление мы взяли из угла танца и положения солнца. Дальность оценивали по длительности пробега. Каждый раз из обучения исключали все танцы для проверяемой кормушки. Ошибку измеряли по прямой от прогноза до кормушки. Траектория полёта неизвестна.</p>
+<div class="scores">
+<table>
+<thead><tr><th><span class="en">Virginia</span><span class="ru">Виргиния</span></th><th><span class="en">Median</span><span class="ru">Медиана</span></th><th><span class="en">Mean</span><span class="ru">Среднее</span></th><th>≤ 100 <span class="en">m</span><span class="ru">м</span></th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+</div>
+<p class="en">The reference formula used some of these data in its original calibration. The next two models learned only from the other eight stations. A flexible curve put three more estimates within 100 m than a straight line did, 496 versus 493. Leaving out the test hive as well erased that small advantage.</p>
+<p class="ru">Исходная формула уже учитывала эти данные при калибровке. Две следующие модели учились только на восьми других кормушках. Гибкая кривая дала три дополнительных попадания в радиус 100 м по сравнению с прямой, 496 против 493. Когда мы дополнительно исключили проверяемый улей, преимущество исчезло.</p>
+<h2 class="en">A shortcut due east</h2><h2 class="ru">Можно просто лететь на восток?</h2>
+<p class="en">All nine stations lay between 76° and 100°. Using the average direction to the other stations cut the median error to 74 m. That shortcut exploits the layout. With feeders in different directions in Germany, the same trick missed by over a kilometre at the median.</p>
+<p class="ru">Все девять кормушек укладывались в сектор от 76° до 100°. Если заменить угол танца средним направлением на остальные кормушки, медиана снижается до 74 м. Сработала геометрия эксперимента. В Германии кормушки располагались с разных сторон, и с такой заменой медианный промах превысил километр.</p>
+<h2 class="en">Listen to the previous dances</h2><h2 class="ru">А если послушать ещё несколько танцев?</h2>
+<p class="en">For a follow-up, we withheld both the hive and the feeder. We averaged the current estimate with up to four earlier ones from that hive in the past ten minutes. The median fell from 91.5 to 76.7 m and the share within 100 m rose from 55.9% to 65.2%. Eight of nine stations improved.</p>
+<p class="ru">В дополнительной проверке мы исключали из обучения и кормушку, и улей. К прогнозу добавили до четырёх предыдущих прогнозов из того же улья за десять минут и взяли среднее. Медиана снизилась с 91,5 до 76,7 м, а доля попаданий в радиус 100 м выросла с 55,9% до 65,2%. Улучшение было у восьми кормушек из девяти.</p>
+<p class="en">The time window never mixed feeders. For 62 dances there was no history at all. A hive advertising several sites at once could easily point us somewhere in between. Try the last two options in the Virginia menu to compare on the same split.</p>
+<p class="ru">Ни в одном окне не смешались разные кормушки. Для 62 танцев истории вообще не было. Если в улье одновременно рекламируют несколько мест, средняя точка может оказаться между ними. Последние два варианта в меню Виргинии показывают эту проверку на одинаковом разбиении.</p>
+<h2 class="en">Germany measured a different signal</h2><h2 class="ru">В Германии измеряли другой сигнал</h2>
+<p class="en">The German tables contain 2,403 individual waggle runs for four targets. They report counts of body oscillations, not dance-average durations. We recovered direction from paired projections, trained separate models and used the published GPS coordinates. A straight line missed by 466 m at the median and a quadratic by 468 m. A descriptive 60 m per oscillation rule from the study’s scale range gave 344 m. This rule was informed by the study itself.</p>
+<p class="ru">В немецких таблицах 2 403 отдельных пробега для четырёх целей. Здесь считали колебания тела за пробег. Мы восстановили направление по двум проекциям, заново обучили модели и проверили прогнозы по GPS-координатам. Медиана промаха у прямой составила 466 м, у квадратичной модели 468 м. Ориентир в 60 м на колебание дал 344 м. Этот масштаб мы выбрали по самой статье.</p>
+<p class="en">F6 is about 2.44 km away by GPS. Without it, no training target is farther than 763 m. Extrapolation is risky. The methods section gives slightly different distances and bearings. With those targets the linear median is 406 m. Neither study measures how close a recruited bee actually landed.</p>
+<p class="ru">До F6 по координатам около 2,44 км. Если исключить её, самая дальняя учебная точка находится всего в 763 м. Здесь особенно рискованно продолжать кривую за пределы данных. В разделе методики статьи указаны другие расстояния и углы. По ним медиана для прямой составляет 406 м. Где села пчела, последовавшая за танцем, по этим расчётам судить нельзя.</p>
+<div class="actions"><a href="https://doi.org/10.7294/tnm4-9123">Schürch et al. ↗</a><a href="https://doi.org/10.1007/s00265-025-03593-5">Wang et al. ↗</a><a href="research/targets/README.md"><span class="en">Methods</span><span class="ru">Методика</span></a><a href="research/targets/predictions.csv" download>CSV</a><a href="research/targets/history.csv" download><span class="en">History</span><span class="ru">История</span> CSV</a></div>
+</main>
+<script src="research/targets/points.js"></script>
+<script src="journal/targets.js"></script>
+</body>
+</html>

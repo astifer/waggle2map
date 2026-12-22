@@ -21,13 +21,13 @@
 .end{margin-top:64px;padding:28px 0 44px;border-top:1px solid var(--rule);font:14px var(--sans);flex-wrap:wrap}
 .end a:first-child{font:600 21px var(--serif);letter-spacing:-.035em;margin-right:auto}
 .mast :focus-visible,.end :focus-visible{outline:2px solid var(--clay);outline-offset:2px}
-@media(min-width:1024px) and (max-width:1180px){
- .mast-row{width:94%;gap:14px}
+@media(min-width:1560px){
+ .mast-row{width:min(94%,1600px);gap:14px}
  #sections{gap:14px}
  .mast{font-size:13px}
  .wordmark{font-size:1.58rem}
 }
-@media(max-width:1023px){
+@media(max-width:1559px){
   .mast-row{height:65px;gap:18px}
   #sections{display:none;height:auto;position:absolute;top:100%;left:0;right:0;gap:0;background:var(--cream);border-bottom:1px solid var(--rule);padding:0 5% 16px;max-height:calc(100dvh - 66px);overflow:auto}
   .expanded #sections{display:block}
