@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="title">
+<title id="title">Медианная абсолютная ошибка оценки расстояния в Германии. На всех девяти дистанциях обращение формулы снижает ошибку.</title>
+<rect width="920" height="460" rx="15" fill="#faf7ef"/>
+<g font-family="Arial, sans-serif" fill="#262b27">
+<text x="40" y="41" font-size="15" font-weight="bold" letter-spacing="2">ГЕРМАНИЯ    /    56 ПЧЁЛ</text>
+<text x="40" y="81" font-size="31" font-family="Georgia, serif">На сколько метров промахнулся прогноз?</text>
+<g font-size="16">
+<circle cx="48" cy="116" r="6" fill="#ba4e2e"/><text x="64" y="121">wagglefit</text>
+<circle cx="189" cy="116" r="6" fill="#087268"/><text x="205" y="121">Обратная формула</text>
+<text x="870" y="121" text-anchor="end" fill="#605d55">Медиана абсолютной ошибки, м</text>
+</g><g font-size="15" text-anchor="end" fill="#625f58">
+<path d="M90 372.0H870" stroke="#d8d5c9"/><text x="77" y="377.0">0</text>
+<path d="M90 318.8H870" stroke="#d8d5c9"/><text x="77" y="323.8">400</text>
+<path d="M90 265.6H870" stroke="#d8d5c9"/><text x="77" y="270.6">800</text>
+<path d="M90 212.39999999999998H870" stroke="#d8d5c9"/><text x="77" y="217.39999999999998">1200</text>
+<path d="M90 159.2H870" stroke="#d8d5c9"/><text x="77" y="164.2">1600</text>
+</g><g text-anchor="middle" font-size="15">
+<path d="M118 295.70V366.51" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="118" cy="295.70" r="6" fill="#ba4e2e"/>
+<text x="118" y="282.70" fill="#ba4e2e" font-weight="bold">574</text>
+<circle cx="118" cy="366.51" r="6" fill="#087268"/>
+<text x="118" y="353.51" fill="#087268" font-weight="bold">41</text>
+<text x="118" y="399">100</text>
+<path d="M208 245.67V352.87" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="208" cy="245.67" r="6" fill="#ba4e2e"/>
+<circle cx="208" cy="352.87" r="6" fill="#087268"/>
+<text x="208" y="399">300</text>
+<path d="M298 241.53V363.33" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="298" cy="241.53" r="6" fill="#ba4e2e"/>
+<circle cx="298" cy="363.33" r="6" fill="#087268"/>
+<text x="298" y="399">500</text>
+<path d="M388 227.75V344.92" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="388" cy="227.75" r="6" fill="#ba4e2e"/>
+<circle cx="388" cy="344.92" r="6" fill="#087268"/>
+<text x="388" y="399">700</text>
+<path d="M478 172.67V352.44" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="478" cy="172.67" r="6" fill="#ba4e2e"/>
+<circle cx="478" cy="352.44" r="6" fill="#087268"/>
+<text x="478" y="399">900</text>
+<path d="M568 186.43V357.25" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="568" cy="186.43" r="6" fill="#ba4e2e"/>
+<circle cx="568" cy="357.25" r="6" fill="#087268"/>
+<text x="568" y="399">1100</text>
+<path d="M658 166.22V367.76" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="658" cy="166.22" r="6" fill="#ba4e2e"/>
+<circle cx="658" cy="367.76" r="6" fill="#087268"/>
+<text x="658" y="399">1300</text>
+<path d="M748 180.89V346.46" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="748" cy="180.89" r="6" fill="#ba4e2e"/>
+<circle cx="748" cy="346.46" r="6" fill="#087268"/>
+<text x="748" y="399">1500</text>
+<path d="M838 157.94V348.77" stroke="#c3bbab" stroke-width="2"/>
+<circle cx="838" cy="157.94" r="6" fill="#ba4e2e"/>
+<text x="838" y="144.94" fill="#ba4e2e" font-weight="bold">1610</text>
+<circle cx="838" cy="348.77" r="6" fill="#087268"/>
+<text x="838" y="335.77" fill="#087268" font-weight="bold">175</text>
+<text x="838" y="399">1700</text>
+<text x="478" y="436" font-size="16">Расстояние от улья до кормушки, м</text></g></g></svg>

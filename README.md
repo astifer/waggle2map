@@ -1,5 +1,7 @@
 **English** · [Русский](README_RU.md)
 
+[**Open the satellite comparison**](https://astifer.github.io/waggle2map/satellite.html) · [Map of 20 hives](https://astifer.github.io/waggle2map/)
+
 ![waggle2map — Can we find flowers by watching honeybees dance?](figures/cover.png)
 
 On April 18, 2017, honeybees at a hive in southeast England performed five recorded dances. Four pointed toward a strip of farmland about a kilometre south of the hive. The next day, a satellite passed overhead.
@@ -35,6 +37,8 @@ We fitted a new line to the feeder data. Holding out one bee at a time reduced t
 
 The farthest feeder was 622 metres away. **Five of our six matches were beyond that range.** We still need to measure how well the conversion works on longer trips in England.
 
+**Why was the original error so large?** The [wagglefit function](https://github.com/joseph-palmer/wagglefit/blob/v1.0.0/R/utils.R#L33-L50) appears to apply a seconds-per-kilometre calibration in the wrong direction. On [independent German feeder data](https://doi.org/10.7717/peerj.11187), inverting the line reduced the median absolute error from 1,323 m to 146 m. Our Virginia fit scored 200 m. The published site-level model selection used durations in seconds. [See the code and evidence](research/calibration/NOTE_EN.md).
+
 ## What would convince us?
 
 Satellite colour can help identify [mass flowering in crops such as oilseed rape](https://doi.org/10.1016/j.rse.2020.111660). A yellow patch alone cannot tell us which plant was flowering or whether a bee visited it. Many smaller food sources disappear inside a single 20-metre pixel.
@@ -43,7 +47,7 @@ Our next test is to fix the distance model and detection thresholds in advance, 
 
 ## Explore the evidence
 
-Download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[index.html](index.html)** to explore all 20 hives. Both views work offline.
+To work offline, download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[index.html](index.html)** to explore all 20 hives. Both views work offline.
 
 [Map guide (Russian)](GUIDE_RU.md) · [Study protocol (Russian)](SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
 

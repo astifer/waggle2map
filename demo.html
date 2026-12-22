@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can we find flowers by watching bees dance? · waggle2map</title>
+<meta name="description" content="Follow four honeybee dances from a hive in England to a field seen by Sentinel-2. Compare the April and June satellite images.">
+<meta property="og:title" content="Can we find flowers by watching bees dance?">
+<meta property="og:description" content="Explore four honeybee dances and two satellite images from southeast England.">
+<meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+:root{color:#272721;background:#f7f5ee;font:16px/1.5 system-ui,sans-serif;--rust:#a43f22;--muted:#5f5f55;--line:#ccc9bc}
+body{max-width:1180px;margin:auto;padding:0 4%}
+header,nav,.actions,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+header,footer{justify-content:space-between;font-size:.89rem}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted)}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+.brand{font:2rem Georgia,serif;letter-spacing:-.04em;text-decoration:none}
+em{color:var(--rust)}
+main{margin:44px 0;display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:center}
+h1{margin:0;font:normal 3.25rem/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+p{margin:18px 0}
+.actions{margin-top:26px;gap:16px;font-weight:550}
+.primary{background:#272721;color:white;padding:11px 16px;text-decoration:none;border-radius:7px}
+.primary:hover{background:var(--rust);color:white}
+figure{margin:0}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.switch{display:flex;border:1px solid var(--line);border-radius:7px}
+button{border:none;background:none;color:inherit;font:inherit;cursor:pointer}
+button, label{font-size:.9rem;font-weight:550}
+button{padding:9px 13px;border-radius:6px}
+button:hover{background:#e6e2d4}
+button[aria-pressed=true]{background:#272721;color:white}
+label{display:flex;gap:7px;align-items:center;cursor:pointer}
+input{margin:0;width:17px;height:17px;accent-color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+svg{display:block;width:100%;background:#344230;border-radius:5px}
+svg text{font:600 3.15px system-ui,sans-serif;fill:white;stroke:#222;stroke-width:.6;paint-order:stroke}
+figcaption,small{color:var(--muted);font-size:.86rem;display:block}
+figcaption{margin-top:9px}
+#status{min-height:3em}
+#findings{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;border-top:1px solid var(--line);padding:25px 0 32px}
+h2{font:normal 2rem/1.15 Georgia,serif;letter-spacing:-.025em;margin:0}
+#findings p{margin:0}
+#findings p+p{margin-top:12px}
+@media(max-width:950px){h1{font-size:2.55rem}main{gap:4%}nav{gap:16px}}
+@media(max-width:760px){
+body{max-width:600px;padding:0 18px}
+header{padding:14px 0}.brand{font-size:1.65rem}
+main,#findings{display:block}main{margin:24px 0}
+h1{font-size:2.3rem}h2{font-size:1.75rem;margin-bottom:14px}
+p{margin:13px 0}.actions{margin:18px 0 25px;font-size:.93rem}
+button,label{font-size:.82rem}button{padding:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="demo.html">waggle<em>2</em>map</a>
+  <nav aria-label="Project"><a href="https://github.com/astifer/waggle2map#readme">Read the study</a><a href="https://github.com/astifer/waggle2map">GitHub</a></nav>
+</header>
+<main>
+  <article>
+    <h1>Can we find flowers by watching <em>bees dance?</em></h1>
+    <p>On 18 April 2017, researchers recorded five honeybee dances at hive BEL in southeast England. A dance’s angle suggests a direction. The duration of each waggle run helps estimate the distance.</p>
+    <p>Four locations were clear enough to check. All four fell within <strong>60 metres</strong> of yellow vegetation on the next day’s satellite image. Try comparing the same fields in June.</p>
+    <div class="actions"><a class="primary" href="satellite.html">Explore 8 sites · RU</a><a href="index.html">Map of 20 hives · RU</a></div>
+  </article>
+  <figure>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="Satellite image date">
+        <button id="april" aria-pressed="true">19 April</button>
+        <button id="june" aria-pressed="false">18 June</button>
+      </div>
+      <label><input id="mask" type="checkbox">April bloom candidates</label>
+    </div>
+    <svg viewBox="193 228 115 105" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="mapTitle">Four estimated destinations south of hive BEL</title>
+      <desc id="mapDesc">The same April dance bearings are shown over both satellite images. Orange dots mark destinations around one kilometre from the hive.</desc>
+      <image id="photo" href="data/satellite/BEL.jpg" width="500" height="500"/>
+      <image id="overlay" href="data/satellite/BEL-mask.png" width="500" height="500" visibility="hidden"/>
+      <g id="markers"></g>
+      <path d="M198 327h25" stroke="white" stroke-width=".75"/>
+      <text x="198" y="325">500 m</text>
+    </svg>
+    <figcaption>
+      <div id="status" aria-live="polite">Orange dots show estimated destinations from the April dances. The lines show bearings from the hive.</div>
+      <small>Contains modified Copernicus Sentinel data (2017) · 20 m per pixel</small>
+    </figcaption>
+    <noscript><a href="figures/map.png">Compare the April and June images side by side.</a></noscript>
+  </figure>
+</main>
+<section id="findings">
+  <h2>What happened at the other hives?</h2>
+  <div>
+    <p>Across eight hives, 6 of 74 estimates came within 200 metres of a yellow patch. Rotating the directions at random gave 1.76 matches on average. Four of the six matches came from BEL. The other two came from a single hive.</p>
+    <p>Yellow vegetation can indicate mass flowering. It cannot tell us what the bees visited. Five of our six matches were farther away than the most distant feeder used to calibrate the model.</p>
+  </div>
+</section>
+<footer><a href="data/satellite/matches.csv">Per-dance results (CSV)</a><a href="https://github.com/astifer/waggle2map/blob/main/SATELLITE.md">Methods · RU</a><a href="https://doi.org/10.5281/zenodo.13736476">Source observations</a></footer>
+<script src="data/satellite/report.js"></script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const spring = byId('april'), summer = byId('june'), mask = byId('mask');
+const photo = byId('photo'), overlay = byId('overlay'), statusText = byId('status');
+const caption = statusText.textContent;
+const fallback = () => {
+  statusText.innerHTML = 'Image unavailable. <a href="figures/map.png">View both dates side by side.</a>';
+};
+function render(june) {
+  spring.setAttribute('aria-pressed', String(!june));
+  summer.setAttribute('aria-pressed', String(june));
+  photo.setAttribute('href', june ? 'data/satellite/BEL-june.jpg' : 'data/satellite/BEL.jpg');
+  // Selecting a spring-only overlay always restores the corresponding image.
+  if (june) mask.checked = false;
+  overlay.setAttribute('visibility', mask.checked ? 'visible' : 'hidden');
+  statusText.textContent = june ? 'The orange dots still show the April estimates. Look at the change in colour around them two months later.' :
+    mask.checked ? 'Yellow marks possible flowering in April. Grey marks areas excluded for clouds or other gaps. Orange dots show the four estimates.' : caption;
+}
+spring.onclick = () => render(false);
+summer.onclick = () => render(true);
+mask.onchange = () => render(false);
+photo.onerror = overlay.onerror = fallback;
+function mark(tag, attrs, text = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  node.textContent = text;
+  byId('markers').append(node);
+}
+if (typeof SATELLITE !== 'undefined') {
+  const site = SATELLITE.sites.find(s => s.site === 'BEL');
+  const [cx, cy] = site.origin;
+  const dots = site.models.feeder.filter(d => d.status === 'hit' || d.status === 'miss');
+  for (const {x,y} of dots) mark('line', {x1:cx, y1:cy, x2:x, y2:y, stroke:'#fffbed', 'stroke-width':0.45});
+  for (const {x,y} of dots) mark('circle', {cx:x, cy:y, r:1.26, fill:'#ec7341', stroke:'#fff', 'stroke-width':0.4});
+  mark('circle', {cx, cy, r:1.65, fill:'#272721', stroke:'#fff', 'stroke-width':0.5});
+  mark('text', {x:cx+3, y:cy+1}, 'Hive BEL');
+  render(false);
+} else {
+  spring.disabled = summer.disabled = mask.disabled = true;
+  fallback();
+}
+</script>
+</body>
+</html>

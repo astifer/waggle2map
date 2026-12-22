@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "wagglefit": {
+      "radius": 200,
+      "in_range": 125,
+      "n": 68,
+      "hits": 2,
+      "expected": 1.0027501956347415,
+      "rate": 0.029411764705882353,
+      "baseline": 0.014746326406393258,
+      "informative": [
+        "BEL",
+        "SOM"
+      ],
+      "p": 0.2336
+    },
+    "feeder": {
+      "radius": 200,
+      "in_range": 125,
+      "n": 74,
+      "hits": 6,
+      "expected": 1.7553661389953465,
+      "rate": 0.08108108108108109,
+      "baseline": 0.023721164040477655,
+      "informative": [
+        "BEL",
+        "SOM"
+      ],
+      "p": 0.0409
+    },
+    "inverse": {
+      "radius": 200,
+      "in_range": 125,
+      "n": 69,
+      "hits": 8,
+      "expected": 1.5929087861495173,
+      "rate": 0.11594202898550725,
+      "baseline": 0.02308563458187706,
+      "informative": [
+        "BEL",
+        "SOM"
+      ],
+      "p": 0.0051
+    },
+    "simulation_median": {
+      "radius": 200,
+      "in_range": 125,
+      "n": 75,
+      "hits": 9,
+      "expected": 2.1401443224341166,
+      "rate": 0.12,
+      "baseline": 0.02853525763245489,
+      "informative": [
+        "BEL",
+        "SOM"
+      ],
+      "p": 0.0074
+    }
+  },
+  "common_n": 45,
+  "common_hits": {
+    "wagglefit": 0,
+    "feeder": 0,
+    "inverse": 0,
+    "simulation_median": 0
+  }
+}
