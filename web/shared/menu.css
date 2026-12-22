@@ -21,13 +21,25 @@
 .end{margin-top:64px;padding:28px 0 44px;border-top:1px solid var(--rule);font:14px var(--sans);flex-wrap:wrap}
 .end a:first-child{font:600 21px var(--serif);letter-spacing:-.035em;margin-right:auto}
 .mast :focus-visible,.end :focus-visible{outline:2px solid var(--clay);outline-offset:2px}
-@media(min-width:1560px){
- .mast-row{width:min(94%,1600px);gap:14px}
+@media(min-width:1024px) and (max-width:1180px){
+ .mast-row{width:min(94%,1280px);gap:16px}
  #sections{gap:14px}
  .mast{font-size:13px}
  .wordmark{font-size:1.58rem}
 }
-@media(max-width:1559px){
+.mast .studies{position:relative;margin:0;padding:0;border:0;font:inherit}
+.studies summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;font:inherit}
+.studies summary::-webkit-details-marker{display:none}
+.studies summary:hover,.studies:has([aria-current]) summary{color:var(--clay)}
+.studies[open] summary svg{transform:rotate(180deg)}
+.studies>div{position:absolute;background:var(--cream);border:1px solid var(--rule);padding:8px 16px;top:100%;left:-16px;min-width:292px}
+#sections .studies a{height:42px;gap:14px;padding-right:10px}
+#sections .studies a span{font-variant-numeric:tabular-nums;color:var(--clay)}
+#sections .studies a::after{display:none}
+@media(max-width:1023px){
+  .studies>div{position:static;border:none;min-width:0;padding:0 0 0 8px}
+  #sections .studies a{white-space:normal;min-height:42px;height:auto;font-size:14px}
+  .studies summary{font-size:16px}
   .mast-row{height:65px;gap:18px}
   #sections{display:none;height:auto;position:absolute;top:100%;left:0;right:0;gap:0;background:var(--cream);border-bottom:1px solid var(--rule);padding:0 5% 16px;max-height:calc(100dvh - 66px);overflow:auto}
   .expanded #sections{display:block}

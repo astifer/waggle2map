@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeeMaps · Карта пчелиных танцев</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="journal/menu.css">
-<link rel="stylesheet" href="journal/tools.css">
+<link rel="stylesheet" href="web/tools/base.css">
+<link rel="stylesheet" href="web/shared/menu.css">
+<link rel="stylesheet" href="web/tools/tools.css">
 <body>
-<script src="journal/menu.js"></script>
+<script src="web/shared/menu.js"></script>
 <header>
  <nav><button data-tab="atlas" aria-pressed="true">Карта</button><a href="satellite.html">Спутник</a><button data-tab="tests">Гипотезы</button><button data-tab="about">Методика</button></nav>
  <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать </span>CSV</button>
@@ -65,6 +65,6 @@
  <article><h2>Данные и выгрузка</h2><p>Кнопка CSV выгружает танцы, прошедшие фильтры карты, с расчётными координатами. Для повторения тестов используйте <a href="data/observations.csv" download>все наблюдения</a> или <a href="data/source.xlsx" download>исходный Excel</a>.</p>
  <p>Приложение работает локально. Современная подложка <a href="https://openfreemap.org/">OpenFreeMap</a> покрывает районы ульев с разной детализацией. За пределами этих фрагментов остаются только измерения. По современной карте нельзя проверить, что цвело на месте в 2017 году.</p></article>
 </main>
-<script src="data/study.js"></script><script src="data/basemap.js"></script><script src="app.js"></script>
+<script src="data/study.js"></script><script src="data/basemap.js"></script><script src="web/tools/map.js"></script>
 </body>
 </html>

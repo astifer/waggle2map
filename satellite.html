@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Цветение · BeeMaps</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="satellite.css">
-<link rel="stylesheet" href="journal/menu.css">
-<link rel="stylesheet" href="journal/tools.css">
+<link rel="stylesheet" href="web/tools/base.css">
+<link rel="stylesheet" href="web/tools/satellite.css">
+<link rel="stylesheet" href="web/shared/menu.css">
+<link rel="stylesheet" href="web/tools/tools.css">
 <body>
-<script src="journal/menu.js"></script>
+<script src="web/shared/menu.js"></script>
 <header>
  <nav><a href="map.html">Карта</a><a aria-current="page" href="satellite.html">Спутник</a><a href="#methods">Методика</a></nav>
  <a class="download" href="data/satellite/matches.csv" download>Скачать CSV</a>
@@ -68,9 +68,9 @@
   <p>Крупное скопление жёлтых пикселей на растительности может указывать на массовое цветение. Отдельные цветы, сады и многие другие источники корма здесь не видны. Поэтому доля совпадений не измеряет точность пчелиной навигации. Проверка сопоставляет наблюдения с близкими по времени снимками, включая снимки до даты танца.</p>
   <p>Новая формула построена по <a href="https://doi.org/10.7294/tnm4-9123">859 танцам с известными расстояниями в Виргинии</a>. Медианная абсолютная ошибка при исключении по одной пчеле составила 63 м, у исходной формулы на этих же данных — 568 м. Английские расстояния до цветов неизвестны. Только 18 из 74 проверенных точек новой модели попали в диапазон кормушек 55–622 м. Из них совпала одна.</p>
   <p>Значения p исследовательские. В каждом из 9 999 испытаний поворачивали весь набор направлений отдельного улья на один случайный угол. Это сохраняет группы похожих танцев. Вклад в различие со случайными направлениями дали только BEL и SOM.</p>
-  <p><a href="SATELLITE.md">Протокол и ограничения</a> · <a href="data/satellite/report.json" download>Числовые результаты</a> · <a href="data/satellite/scenes.json" download>Все сцены и пропуски</a></p>
+  <p><a href="docs/SATELLITE.md">Протокол и ограничения</a> · <a href="data/satellite/report.json" download>Числовые результаты</a> · <a href="data/satellite/scenes.json" download>Все сцены и пропуски</a></p>
  </article>
 </main>
-<script src="data/satellite/report.js"></script><script src="satellite.js"></script>
+<script src="data/satellite/report.js"></script><script src="web/tools/satellite.js"></script>
 </body>
 </html>

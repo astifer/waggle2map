@@ -3,61 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-ru="Сравнение двух снимков · waggle2map">Can we find flowers by watching bees dance? · waggle2map</title>
-<meta name="description" content="Follow four honeybee dances from a hive in England to a field seen by Sentinel-2. Compare the April and June satellite images.">
-<meta property="og:title" content="Can we find flowers by watching bees dance?">
-<meta property="og:description" content="Explore four honeybee dances and two satellite images from southeast England.">
+<title data-ru="Где пчела нашла сироп? · waggle2map">Where did the bee find syrup? · waggle2map</title>
+<meta name="description" content="Guess a feeder location from a real dance in Virginia or compare fields in England on two dates.">
+<meta property="og:title" content="Where did the bee find syrup?">
+<meta property="og:description" content="Guess where the bee found syrup and compare your answer with three models.">
 <meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="journal/menu.css">
-<link rel="stylesheet" href="journal/story.css">
-<style>
-:root{--rust:var(--clay);--line:var(--rule);--muted:var(--quiet)}
-.demo,#findings{width:var(--wide);max-width:1140px;margin:48px auto;display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:center}
-.demo p{margin-top:19px;font-size:1.1rem}
-.demo h1{font-size:clamp(2.45rem,4.2vw,3.65rem)}
-.demo .actions{font-size:.97rem;gap:17px}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.switch{display:flex;border:1px solid var(--line);border-radius:7px}
-button:not(.open-menu){border:none;background:none;color:inherit;font:inherit;cursor:pointer}
-button:not(.open-menu), label{font-size:.9rem;font-weight:550}
-button:not(.open-menu){padding:9px 13px;border-radius:6px}
-button:not(.open-menu):hover{background:#e6e2d4}
-button:not(.open-menu)[aria-pressed=true]{background:#272721;color:white}
-label{display:flex;gap:7px;align-items:center;cursor:pointer}
-input{margin:0;width:17px;height:17px;accent-color:var(--rust)}
-:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-.demo svg{display:block;width:100%;background:#344230;border-radius:5px}
-.demo svg text{font:600 3.15px system-ui,sans-serif;fill:white;stroke:#222;stroke-width:.6;paint-order:stroke}
-figcaption,small{color:var(--muted);font-size:.86rem;display:block}
-figcaption{margin-top:9px}
-#status{min-height:3em}
-#findings{border-top:1px solid var(--line);padding-top:28px;align-items:start}
-
-#findings p{margin:0}
-#findings p+p{margin-top:12px}
-
-
-@media(max-width:785px){
- .demo,#findings{display:block;margin:30px auto}
- .demo figure{margin-top:32px}
- .demo h1{font-size:2.25rem}
- #findings h2{margin-bottom:15px}
- .demo button,.demo label{font-size:.84rem}
-}
-</style>
+<link rel="stylesheet" href="web/shared/menu.css">
+<link rel="stylesheet" href="web/shared/story.css">
+<link rel="stylesheet" href="web/demo/fields.css">
+<link rel="stylesheet" href="web/demo/demo.css">
 </head>
 <body>
-<script src="journal/menu.js"></script>
-<main class="demo">
+<script src="web/shared/menu.js"></script>
+<main>
+  <nav class="modes" aria-label="Demo">
+    <a href="#guess"><span class="en">Find the feeder</span><span class="ru">Найти кормушку</span></a>
+    <a href="#fields"><span class="en">Compare the fields</span><span class="ru">Сравнить поля</span></a>
+  </nav>
+  <section id="guess">
+    <div class="challenge">
+      <div class="copy">
+        <h1 class="en">Where did the bee find syrup?</h1>
+        <h1 class="ru">Где пчела нашла сироп?</h1>
+        <p class="en">The dotted line shows where one real dance points. Pick a spot on the satellite image, then check it against the known feeder.</p>
+        <p class="ru">По танцу пчелы мы оценили направление и расстояние до кормушки. Отметьте на снимке, где бы вы её искали, и сравните результат с нашим.</p>
+      </div>
+      <figure>
+        <div class="map-head"><span id="session"></span><span id="dance"></span></div>
+        <svg id="board" viewBox="0 0 684 516" tabindex="0" role="application" aria-labelledby="board-title" aria-describedby="keyboard">
+          <title id="board-title">Mark your guess on the map</title>
+          <image id="aerial" width="1560" height="1560" x="-684" y="-456"/>
+          <rect width="684" height="516" fill="#101913" opacity=".22"/>
+          <g id="guide" fill="none" stroke="#fff9df">
+            <line id="ray" stroke-width="2.6" stroke-dasharray="6 8" stroke-linecap="round"/>
+            <path id="arc" stroke-width="1.8"/>
+          </g>
+          <g id="hive">
+            <path d="M-13 0 -6.5 -11.26 6.5 -11.26 13 0 6.5 11.26 -6.5 11.26Z" fill="#29271f" stroke="#fff9df" stroke-width="2.5"/>
+            <path d="M0 -18V-56" stroke="white" stroke-width="1.6"/>
+            <path d="M-4 -52L0 -61 4 -52" fill="#fff"/>
+          </g>
+          <g id="signal">
+            <circle r="25" fill="#e29148" fill-opacity=".28" stroke="#ffdc91" stroke-width="1.6"/>
+            <circle r="6.5" fill="#e16431" stroke="#fff9df" stroke-width="3"/>
+          </g>
+          <g id="bee" fill="#26231e" stroke="#26231e" stroke-width="1.5">
+            <path d="M3 -6Q-8 -21 -18 -13Q-22 -2 -4 -1M3 6Q-8 21 -18 13Q-22 2 -4 1" fill="#fffae9" fill-opacity=".93"/>
+            <path d="M2 -6Q-7 -8 -16 0Q-7 8 2 6Z" fill="#edaa40"/>
+            <path d="M-5 -5Q-9 0 -5 5M-10 -3Q-12 0 -10 3" fill="none" stroke-width="3"/>
+            <ellipse cx="4" rx="6" ry="7"/><circle cx="11" r="4.4"/>
+            <path d="M13 -2Q17 -7 20 -6M13 2Q17 7 20 6" fill="none"/>
+          </g>
+          <g id="answer" visibility="hidden">
+            <line id="error-line" stroke="white" stroke-dasharray="3 5" stroke-width="2"/>
+            <g id="goal" stroke="#d6ffdd" stroke-width="3">
+              <circle r="14" fill="#134a36"/><path d="M-8 0H8M0 -8V8"/>
+            </g>
+          </g>
+          <g id="pick" visibility="hidden" fill="#f9f8ed" stroke="#27211a" stroke-width="2">
+            <path d="M0 0C-2 -6 -13 -14 -13 -23A13 13 0 1 1 13 -23C13 -14 2 -6 0 0Z"/>
+            <circle cy="-23" r="4.5" fill="#332d23"/>
+          </g>
+          <g class="map-type" fill="#fff">
+            <path d="M24 481v7h120v-7" stroke="white" stroke-width="3" fill="none"/>
+            <text id="scale" x="24" y="472">200 m</text>
+            <path d="M642 51l8-20 8 20-8-4Z" fill="white"/>
+            <text x="650" y="74" text-anchor="middle">N</text>
+          </g>
+        </svg>
+        <figcaption class="map-foot"><span id="hint"></span><span>Copernicus Sentinel-2 · 2017</span></figcaption>
+      </figure>
+      <div class="play">
+        <div id="prediction"></div>
+        <div id="outcome" aria-live="polite"></div>
+        <div class="play-actions">
+          <button id="check" type="button" disabled></button>
+          <button id="skip" type="button"></button>
+        </div>
+        <p id="keyboard"></p>
+        <p id="live" class="sr" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="after">
+      <h2 class="en">Can the hive do better?</h2>
+      <h2 class="ru">А если послушать весь улей?</h2>
+      <div>
+        <p class="en">Across 859 Virginia dances, the median miss fell from 91.5 to 76.7 metres when we included up to four earlier dances from the same hive. Weighting greener areas brought it to 78.1 metres. The researchers knew where they placed the feeder. The line shows a prediction, not a flight track.</p>
+        <p class="ru">На 859 танцах из Виргинии медианный промах сократился с 91,5 до 76,7 м, когда мы учли до четырёх прошлых танцев из того же улья. С поправкой на зелёность он составил 78,1 м. Координаты кормушки известны из эксперимента. Линия на карте показывает прогноз, траекторию полёта мы не знаем.</p>
+        <div class="actions"><a href="research-06.html" class="primary"><span class="en">Explore all 859 dances</span><span class="ru">Все 859 танцев</span></a><a href="map.html"><span class="en">Map of 20 hives · RU</span><span class="ru">Карта 20 ульев</span></a></div>
+      </div>
+    </div>
+    <small class="credit"><a href="https://doi.org/10.7294/tnm4-9123">Schürch et al.</a> · <span class="en">Contains modified Copernicus Sentinel data (2017). Grey pixels have no usable imagery.</span><span class="ru">Обработанные данные Copernicus Sentinel за 2017 год. Серым отмечены пропуски на снимках.</span></small>
+  </section>
+
+<section id="fields" hidden>
+<div class="demo">
   <article class="ru">
-    <h1>Как изменились поля за два месяца?</h1>
+    <h2>Как изменились поля за два месяца?</h2>
     <p>18 апреля 2017 года в улье BEL в Англии записали пять танцев. Направление и длительность каждого пробега помогли оценить, куда летали пчёлы.</p>
     <p>Для четырёх точек удалось проверить снимок следующего дня. Все четыре оказались в пределах <strong>60 метров</strong> от жёлтых участков. Переключите дату и посмотрите, как эти же поля выглядят в июне.</p>
     <div class="actions"><a class="primary" href="satellite.html">Все 8 площадок</a><a href="map.html">Карта 20 ульев</a></div>
   </article>
   <article class="en">
-    <h1>How did the fields change in two months?</h1>
+    <h2>How did the fields change in two months?</h2>
     <p>On 18 April 2017, researchers recorded five honeybee dances at hive BEL in southeast England. A dance’s angle suggests a direction. The duration of each waggle run helps estimate the distance.</p>
     <p>Four locations were clear enough to check. All four fell within <strong>60 metres</strong> of yellow vegetation on the next day’s satellite image. Try comparing the same fields in June.</p>
     <div class="actions"><a class="primary" href="satellite.html">Explore 8 sites · RU</a><a href="map.html">Map of 20 hives · RU</a></div>
@@ -85,7 +134,7 @@ figcaption{margin-top:9px}
     </figcaption>
     <noscript><a href="figures/map.png">Compare the April and June images side by side.</a></noscript>
   </figure>
-</main>
+</div>
 <section id="findings">
   <h2 class="en">What happened at the other hives?</h2>
   <div class="en">
@@ -103,63 +152,11 @@ figcaption{margin-top:9px}
   <a href="data/satellite/matches.csv" download><span class="en">Per-dance results</span><span class="ru">Результаты по танцам</span> (CSV)</a>
   <a href="https://doi.org/10.5281/zenodo.13736476"><span class="en">Source observations</span><span class="ru">Исходные данные</span></a>
 </div>
+</section>
+</main>
+<script src="research/landscape/view.js"></script>
+<script src="web/demo/demo.js"></script>
 <script src="data/satellite/report.js"></script>
-<script>
-'use strict';
-const byId = id => document.getElementById(id);
-const spring = byId('april'), summer = byId('june'), mask = byId('mask');
-const photo = byId('photo'), overlay = byId('overlay'), statusText = byId('status');
-const russian = document.documentElement.lang === 'ru';
-const tr = (en, ru) => russian ? ru : en;
-if (russian) {
-  spring.textContent = '19 апреля';
-  summer.textContent = '18 июня';
-  mask.parentNode.lastChild.textContent = 'Возможное цветение в апреле';
-  document.querySelector('.switch').setAttribute('aria-label','Дата снимка');
-  byId('mapTitle').textContent = 'Четыре точки к югу от улья BEL';
-  byId('mapDesc').textContent = 'На обоих снимках показаны апрельские направления. Оранжевые точки примерно в километре от улья.';
-  document.querySelector('svg text').textContent = '500 м';
-  document.querySelector('figcaption small').textContent = 'Изменённые данные Copernicus Sentinel (2017) · 20 м на пиксель';
-}
-const caption = tr(statusText.textContent, 'Оранжевые точки показывают четыре оценки по апрельским танцам. Белые линии идут от улья.');
-const fallback = () => {
-  statusText.innerHTML = russian ? 'Снимок недоступен. <a href="figures/map-ru.png">Сравнить обе даты.</a>' : 'Image unavailable. <a href="figures/map.png">View both dates side by side.</a>';
-};
-function render(june) {
-  spring.setAttribute('aria-pressed', String(!june));
-  summer.setAttribute('aria-pressed', String(june));
-  photo.setAttribute('href', june ? 'data/satellite/BEL-june.jpg' : 'data/satellite/BEL.jpg');
-  // Selecting a spring-only overlay always restores the corresponding image.
-  if (june) mask.checked = false;
-  overlay.setAttribute('visibility', mask.checked ? 'visible' : 'hidden');
-  statusText.textContent = russian ? (june ? 'Точки те же, что и в апреле. Посмотрите, как изменился цвет полей вокруг них.' :
-    mask.checked ? 'Жёлтым выделены участки возможного цветения, серым — облака и пропуски. Оранжевые точки показывают оценки.' : caption) :
-    june ? 'The orange dots still show the April estimates. Look at the change in colour around them two months later.' :
-    mask.checked ? 'Yellow marks possible flowering in April. Grey marks areas excluded for clouds or other gaps. Orange dots show the four estimates.' : caption;
-}
-spring.onclick = () => render(false);
-summer.onclick = () => render(true);
-mask.onchange = () => render(false);
-photo.onerror = overlay.onerror = fallback;
-function mark(tag, attrs, text = '') {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.textContent = text;
-  byId('markers').append(node);
-}
-if (typeof SATELLITE !== 'undefined') {
-  const site = SATELLITE.sites.find(s => s.site === 'BEL');
-  const [cx, cy] = site.origin;
-  const dots = site.models.feeder.filter(d => d.status === 'hit' || d.status === 'miss');
-  for (const {x,y} of dots) mark('line', {x1:cx, y1:cy, x2:x, y2:y, stroke:'#fffbed', 'stroke-width':0.45});
-  for (const {x,y} of dots) mark('circle', {cx:x, cy:y, r:1.26, fill:'#ec7341', stroke:'#fff', 'stroke-width':0.4});
-  mark('circle', {cx, cy, r:1.65, fill:'#272721', stroke:'#fff', 'stroke-width':0.5});
-  mark('text', {x:cx+3, y:cy+1}, tr('Hive BEL','Улей BEL'));
-  render(false);
-} else {
-  spring.disabled = summer.disabled = mask.disabled = true;
-  fallback();
-}
-</script>
+<script src="web/demo/fields.js"></script>
 </body>
 </html>

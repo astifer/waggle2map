@@ -52,15 +52,15 @@ In [Research 06](research/landscape/README.md), hive history cut the median miss
 
 ## Explore the evidence
 
-To work offline, download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[map.html](map.html)** to explore all 20 hives. Both views work offline.
+To work offline, download and extract the repository. Try **[demo.html](demo.html)** to guess the feeder location from a dance. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[map.html](map.html)** to explore all 20 hives.
 
-[Map guide (Russian)](GUIDE_RU.md) · [Study protocol (Russian)](SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
+[Map guide (Russian)](docs/GUIDE_RU.md) · [Study protocol (Russian)](docs/SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
 
 To reproduce the satellite analysis from the included image windows, run the following commands with [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/test_satellite.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/verify.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/test_satellite.py
 ```
 
 ### Data and credits
@@ -72,8 +72,9 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 ## Links
 
 - [Русская версия](README_RU.md)
+- [Repository layout and local checks](docs/README.md)
 - [Project overview](https://astifer.github.io/waggle2map/)
-- [Interactive demo with April and June imagery](https://astifer.github.io/waggle2map/demo.html)
+- [Guess the feeder and compare satellite images](https://astifer.github.io/waggle2map/demo.html)
 - [Finding flowering fields from honeybee dances](https://astifer.github.io/waggle2map/research-01.html)
 - [Checking the wagglefit distance calibration](https://astifer.github.io/waggle2map/research-02.html)
 - [Dances and flower surveys in Denmark and Portugal · 13 maps](https://astifer.github.io/waggle2map/research-03.html)

@@ -52,15 +52,15 @@
 
 ## Как посмотреть данные
 
-Для работы без интернета скачайте и распакуйте репозиторий. Откройте **[satellite.html](satellite.html)** в браузере, чтобы сравнить апрель с июнем, отключить цветовую маску или переключить модель расстояния. В **[map.html](map.html)** можно изучить танцы из всех 20 ульев. Обе страницы работают без интернета.
+Для работы без интернета скачайте и распакуйте репозиторий. В **[demo.html](demo.html)** попробуйте найти кормушку по танцу пчелы. Откройте **[satellite.html](satellite.html)** в браузере, чтобы сравнить апрель с июнем, отключить цветовую маску или переключить модель расстояния. В **[map.html](map.html)** можно изучить танцы из всех 20 ульев.
 
-[Руководство по карте](GUIDE_RU.md) · [Протокол исследования](SATELLITE.md) · [Результаты по каждому танцу](data/satellite/matches.csv) · [Отбор снимков](data/satellite/scenes.json) · [Код анализа](scripts/verify.py)
+[Руководство по карте](docs/GUIDE_RU.md) · [Протокол исследования](docs/SATELLITE.md) · [Результаты по каждому танцу](data/satellite/matches.csv) · [Отбор снимков](data/satellite/scenes.json) · [Код анализа](scripts/verify.py)
 
 Чтобы повторить анализ на сохранённых фрагментах снимков, выполните в корне проекта две команды с [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/test_satellite.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/verify.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/test_satellite.py
 ```
 
 ### Данные и авторы
@@ -72,8 +72,9 @@ uv run --python 3.13 --with-requirements requirements-satellite.txt python scrip
 ## Ссылки
 
 - [English version](README.md)
+- [Структура проекта и проверка](docs/README.md)
 - [Обзор проекта](https://astifer.github.io/waggle2map/?lang=ru)
-- [Демо со снимками за апрель и июнь](https://astifer.github.io/waggle2map/demo.html?lang=ru)
+- [Демо · Угадайте, где кормушка, и сравните снимки](https://astifer.github.io/waggle2map/demo.html?lang=ru)
 - [Как мы искали цветущие поля по танцам пчёл](https://astifer.github.io/waggle2map/research-01.html?lang=ru)
 - [Как мы проверяли формулу wagglefit](https://astifer.github.io/waggle2map/research-02.html?lang=ru)
 - [Танцы и цветение в Дании и Португалии · 13 карт](https://astifer.github.io/waggle2map/research-03.html?lang=ru)

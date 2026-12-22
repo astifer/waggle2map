@@ -1,6 +1,6 @@
 # Указывают ли весенние танцы на цветущие поля?
 
-[Открыть снимки](satellite.html) · [Точки и контроль](data/satellite/matches.csv) · [Расчёты](data/satellite/report.json) · [Отбор сцен](data/satellite/scenes.json)
+[Открыть снимки](../satellite.html) · [Точки и контроль](../data/satellite/matches.csv) · [Расчёты](../data/satellite/report.json) · [Отбор сцен](../data/satellite/scenes.json)
 
 В окрестностях двух сельских ульев направления совпали с крупными жёлтыми участками чаще, чем при случайном повороте. Для калибровки по кормушкам это 6 из 74 проверяемых точек (8,1%) при ожидаемых 1,76 (2,4%). Четыре совпадения относятся к одному дню в BEL и ещё два к одному дню в SOM. Обобщать результат на другие пасеки пока рано. Для формулы из первой карты убедительного преимущества не обнаружено.
 
@@ -51,14 +51,14 @@
 Из корня проекта на Python 3.13 с uv можно пересчитать результаты из сохранённых фрагментов без повторного обращения к спутниковому архиву. Для первой установки зависимостей может понадобиться сеть.
 
 ```sh
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/test_satellite.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/verify.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/test_satellite.py
 ```
 
 Для повторной загрузки нужен интернет. Скрипт запрашивает временный доступ к открытым данным без записи ключей в проект. Он перезапишет NPZ и scenes.json. После него запустите verify.py. Состав живого каталога может измениться. Вложенные фрагменты фиксируют использованные версии сцен.
 
 ```sh
-uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/fetch_sentinel.py cache
+uv run --python 3.13 --with-requirements scripts/requirements.txt python scripts/fetch_sentinel.py cache
 ```
 
 Содержит изменённые данные Copernicus Sentinel за 2017 год. Измерения кормушек — Schürch et al., analysis_set.csv, CC0. Данные и карты предыдущего этапа описаны в [руководстве по карте](GUIDE_RU.md).

@@ -1,0 +1,5 @@
+#note{color:var(--quiet);font-size:14px;line-height:1.55;margin-top:10px}
+.legend i{color:#302b25}.legend>span:nth-child(2) i{color:#25755b}.legend>span:nth-child(4) i{color:#336b82}
+.metrics div:first-child strong{color:var(--coal)}.metrics div:last-child strong{color:var(--clay)}
+.controls label:nth-child(2){flex:1.44}
+@media(max-width:850px){.controls{display:grid;grid-template-columns:100%;gap:10px}.legend{gap:6px 12px}}

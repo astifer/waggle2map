@@ -1,5 +1,6 @@
 """Validate the static site and README entry points without a network connection."""
 
+import json
 import re
 import unittest
 from html.parser import HTMLParser
@@ -28,11 +29,12 @@ class Page(HTMLParser):
 
 class Pages(unittest.TestCase):
     def test_entry_points(self):
-        nav = (ROOT / "journal/menu.js").read_text(encoding="utf-8")
+        nav = (ROOT / "web/shared/menu.js").read_text(encoding="utf-8")
         routes = re.findall(r"^ *\['([a-z0-9-]+[.]html)',", nav, re.M)
         self.assertEqual(len(routes), len(set(routes)))
         self.assertIn("index.html", routes)
         self.assertIn("map.html", routes)
+        self.assertEqual(set(routes), {file.name for file in ROOT.glob("*.html")})
         for name, query in [("README.md", ""), ("README_RU.md", "lang=ru")]:
             md = (ROOT / name).read_text(encoding="utf-8")
             entries = re.findall(re.escape(BASE) + r"([^)]*)[)]", md)
@@ -41,10 +43,36 @@ class Pages(unittest.TestCase):
             for file in routes:
                 self.assertTrue((ROOT / file).is_file(), file)
 
+    def test_documentation_and_styles(self):
+        documents = [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("research/**/*.md")]
+        for file in [*documents, *(ROOT / "web").rglob("*.css")]:
+            pattern = r"url\(([^)]+)\)" if file.suffix == ".css" else r"\]\(([^)\s]+)\)"
+            for raw in re.findall(pattern, file.read_text(encoding="utf-8")):
+                url = urlsplit(raw.strip(" '\""))
+                if url.path and not url.scheme and not url.netloc:
+                    with self.subTest(file=file.name, link=url.path):
+                        self.assertTrue((file.parent / url.path).exists())
+
+    def test_demo_observations(self):
+        script = (ROOT / "research/landscape/view.js").read_text(encoding="utf-8")
+        data = json.loads(script.split("=", 1)[1].strip().rstrip(";"))
+        ids = set()
+        for group in data["groups"].values():
+            self.assertIn(group["layer"], data["layers"])
+            for row in group["rows"]:
+                self.assertNotIn(row["id"], ids)
+                ids.add(row["id"])
+                for point in [row["hiveXY"], row["target"], row["pred"]["single"]]:
+                    x, y = point[:2]
+                    self.assertTrue(114 <= x <= 228 and 76 <= y <= 162, row["id"])
+                for model in ["single", "history", "combined"]:
+                    self.assertGreaterEqual(row["pred"][model][2], 0)
+        self.assertEqual(len(ids), 859)
+
     def test_local_links(self):
         for file in ROOT.glob("*.html"):
             page = Page(file)
-            self.assertIn("journal/menu.js", page.resources)
+            self.assertIn("web/shared/menu.js", page.resources)
             self.assertEqual(len(set(page.ids)), len(page.ids), file.name)
             for resource in page.resources:
                 url = urlsplit(resource)

@@ -58,7 +58,7 @@
 
 ## Что меняется на снимках Англии
 
-Мы повторно декодировали 125 танцев из [спутникового эксперимента](../../SATELLITE.md). Даты, углы, маски и радиус 200 м остались прежними. При повороте все направления от одного улья менялись на один и тот же угол. Для каждой модели заново проверялась видимость места на снимке.
+Мы повторно декодировали 125 танцев из [спутникового эксперимента](../../docs/SATELLITE.md). Даты, углы, маски и радиус 200 м остались прежними. При повороте все направления от одного улья менялись на один и тот же угол. Для каждой модели заново проверялась видимость места на снимке.
 
 | Расчёт расстояния | Совпадения | Среднее при случайном повороте |
 |---|---:|---:|
@@ -77,7 +77,7 @@
 
 ```sh
 uv run --python 3.13 --with-requirements research/calibration/requirements.txt python research/calibration/audit.py --download
-uv run --python 3.13 --with-requirements requirements-satellite.txt python research/calibration/satellite_check.py
+uv run --python 3.13 --with-requirements scripts/requirements.txt python research/calibration/satellite_check.py
 python3 research/calibration/plot.py
 ```
 

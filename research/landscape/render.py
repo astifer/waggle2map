@@ -47,10 +47,10 @@ def main():
         groups[day]=dict(layer=idx,rows=rows)
     (HERE/'view.js').write_text('const FIELD6='+json.dumps(dict(groups=groups,layers=layers),allow_nan=False,separators=(',',':'))+';\n')
     print(len(groups),len(layers))
-    if (HERE.parent.parent/'journal').is_dir():
+    if (HERE.parent.parent/'web/images').is_dir():
         a=maps['20170726']
         pic=Image.fromarray(np.uint8(255*(np.clip(a['rgb']/2800,0,1)**.67)))
-        pic.crop((76,60,240,160)).resize((492,300)).save(HERE.parent.parent/'journal/landscape.jpg',quality=94)
+        pic.crop((76,60,240,160)).resize((492,300)).save(HERE.parent.parent/'web/images/landscape.jpg',quality=94)
 
 
 if __name__=='__main__':
