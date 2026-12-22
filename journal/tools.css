@@ -1,0 +1,24 @@
+:root{--ink:var(--coal);--paper:var(--cream);--muted:#5e5b52;--line:#dedbd2;--sun:#edb071;--teal:#8f371e}
+header{height:52px;gap:12px;padding:0 5%;flex-wrap:nowrap}
+header nav{order:0;width:auto;height:100%;justify-content:start}
+header nav a[aria-current],header nav button[aria-pressed=true]{border-color:var(--clay)}
+header nav a:hover,header nav button:hover{color:var(--clay);background:none}
+#export,.download{font-size:13px;height:auto;padding:8px 13px;border-radius:6px}
+#atlas{height:calc(100dvh - 132px)}
+.heading h1,.page h1,.page h2,.controls h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em}
+.heading h1{font-size:2.6rem}
+@media(max-width:1023px){#atlas{height:calc(100dvh - 118px)}}
+@media(max-width:700px){
+ header{padding:0 12px;gap:6px}
+ header nav{width:auto;gap:13px}
+ #atlas{height:auto}
+ .heading h1{font-size:2rem}
+ header nav button,header nav a{font-size:13px}
+ #export,.download{font-size:12px;padding:7px 9px}
+}
+@media(max-width:430px){
+ header nav{gap:8px}
+ header nav button,header nav a{font-size:12px;padding-inline:0}
+ #export svg{display:none}
+}
+@media(max-width:360px){header{padding:0 7px}header nav{gap:6px}header nav button,header nav a{font-size:11px}}

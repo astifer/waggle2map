@@ -1,6 +1,9 @@
 **English** · [Русский](README_RU.md)
 
-[**Open the satellite comparison**](https://astifer.github.io/waggle2map/satellite.html) · [Map of 20 hives](https://astifer.github.io/waggle2map/)
+| [Overview](https://astifer.github.io/waggle2map/) | [Live demo](https://astifer.github.io/waggle2map/demo.html) | [Research 01](https://astifer.github.io/waggle2map/research-01.html) | [Research 02](https://astifer.github.io/waggle2map/research-02.html) | [Methods](https://astifer.github.io/waggle2map/methods.html) |
+| :---: | :---: | :---: | :---: | :---: |
+
+[Map of 20 hives · RU](https://astifer.github.io/waggle2map/map.html) · [Satellite viewer · RU](https://astifer.github.io/waggle2map/satellite.html)
 
 ![waggle2map — Can we find flowers by watching honeybees dance?](figures/cover.png)
 
@@ -47,7 +50,7 @@ Our next test is to fix the distance model and detection thresholds in advance, 
 
 ## Explore the evidence
 
-To work offline, download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[index.html](index.html)** to explore all 20 hives. Both views work offline.
+To work offline, download and extract the repository. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[map.html](map.html)** to explore all 20 hives. Both views work offline.
 
 [Map guide (Russian)](GUIDE_RU.md) · [Study protocol (Russian)](SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
 

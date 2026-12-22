@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ru="Как один километр превратился в 2,3 километра · waggle2map">How a kilometre became 2.3 kilometres · waggle2map</title>
+<meta name="description" content="Testing wagglefit against known distances in the US, UK and Germany.">
+<meta property="og:title" content="How a kilometre became 2.3 kilometres · waggle2map">
+<meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main>
+<div class="en">
+<article class="story">
+<h1>How a kilometre became 2.3 kilometres</h1>
+<p class="intro">When we tested a distance conversion against known feeder locations, the bees seemed to overshoot their targets. We traced the discrepancy to the units of two coefficients.</p>
+<div class="calc">
+  <label for="time-en">Waggle run duration <output class="value" for="time-en">1.55 s</output></label>
+  <input id="time-en" type="range" min="0.2" max="3" value="1.55" step="0.01">
+  <div class="meter">wagglefit v1.0.0 <output class="value" for="time-en">2,309 m</output></div>
+  <div class="track"><div></div></div>
+  <div class="meter">Inverse of the line <output class="value" for="time-en">1,000 m</output></div>
+  <div class="track"><div></div></div>
+  <p>Move the slider to compare the same duration on a fixed scale from 0 to 4,310 metres.</p>
+</div>
+<h2>Start with a known distance</h2>
+<p>For a feeder one kilometre away, the rounded <a href="https://doi.org/10.7294/tnm4-9123">Schürch calibration</a> predicts a waggle run of 1.55 seconds. The <a href="https://github.com/joseph-palmer/wagglefit/blob/v1.0.0/R/utils.R#L33-L50">wagglefit helper</a> takes that duration and returns 2.309 kilometres.</p>
+<p>The coefficients recovered from the original model give <code>seconds = 0.17 + 1.38 × kilometres</code> after rounding. Solving for distance gives <code>kilometres = (seconds − 0.17) / 1.38</code>. The helper appears to use the first equation with the variables reversed.</p>
+<h2>Three countries, one independent test</h2>
+<figure><div class="table-wrap"><table><thead><tr><th scope="col">Sample</th><th scope="col">Dances</th><th scope="col">wagglefit</th><th scope="col">Inverse</th></tr></thead>
+<tbody>
+<tr><td>Virginia, US</td><td>859</td><td>568 m</td><td>66 m</td></tr>
+<tr><td>Sussex, UK</td><td>980</td><td>669 m</td><td>70 m</td></tr>
+<tr><td>Germany</td><td>56</td><td>1,323 m</td><td>146 m</td></tr></tbody></table></div>
+<figcaption>Median absolute error in metres. US and UK observations appear in the Schürch calibration data. Germany provides an independent test.</figcaption></figure>
+<p>In <a href="https://doi.org/10.7717/peerj.11187">Kohl and Rutschmann’s experiment</a>, 56 bees visited feeders at nine distances along one route in Germany. The inverse gave a smaller error for all 56 bees. That result tests the direction of the conversion. It cannot establish a universal distance model.</p>
+<p>Real dances vary. The original authors simulated many durations at each possible distance. For 1.55 seconds, the median distance from their simulation weights is 1,075 m. The central 90% of that weight spans 791 to 2,347 m. The simple inverse can even give a negative estimate below 0.17 seconds.</p>
+<h2>What changes for the paper and the map?</h2>
+<p>The site-level fits in <a href="https://www.nature.com/articles/s42003-024-06987-9">Palmer et al.</a> used raw durations. With the published parameters, we recovered the same preferred model for all 20 sites. We did not refit the models.</p>
+<p>On the satellite images, changing the distance often moves a point into or out of cloud cover. Only 45 dances could be checked with all four decoders. None matched a yellow patch under any decoder in that shared subset.</p>
+<div class="actions"><a class="primary" href="https://github.com/astifer/waggle2map/blob/main/research/calibration/NOTE_EN.md">View the audit <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="research/calibration/benchmark.csv">Compare all models (CSV)</a></div>
+</article>
+</div>
+<div class="ru">
+<article class="story">
+<h1>Как один километр превратился в 2,3 километра</h1>
+<p class="intro">Когда мы сравнили предсказания с реальными координатами кормушек, оказалось, что пчёлы словно перелетают цель. Разобраться помогли единицы измерения двух коэффициентов.</p>
+<div class="calc">
+  <label for="time-ru">Длительность пробега <output class="value" for="time-ru">1,55 с</output></label>
+  <input id="time-ru" type="range" min="0.2" max="3" value="1.55" step="0.01">
+  <div class="meter">wagglefit v1.0.0 <output class="value" for="time-ru">2 309 м</output></div>
+  <div class="track"><div></div></div>
+  <div class="meter">Обратная формула <output class="value" for="time-ru">1 000 м</output></div>
+  <div class="track"><div></div></div>
+  <p>Передвигайте ползунок, чтобы сравнить две оценки на общей шкале от 0 до 4 310 метров.</p>
+</div>
+<h2>Начнём с известного расстояния</h2>
+<p>Если кормушка в километре от улья, округлённая <a href="https://doi.org/10.7294/tnm4-9123">калибровка Schürch</a> даёт пробег длительностью 1,55 секунды. Передаём это время в <a href="https://github.com/joseph-palmer/wagglefit/blob/v1.0.0/R/utils.R#L33-L50">функцию wagglefit</a> и получаем 2,309 километра.</p>
+<p>По исходной модели мы восстановили зависимость <code>секунды = 0,17 + 1,38 × километры</code>. Если выразить расстояние, получится <code>километры = (секунды − 0,17) / 1,38</code>. Похоже, в функции использовали первое уравнение, поменяв местами переменные.</p>
+<h2>Три страны и одна независимая проверка</h2>
+<figure><div class="table-wrap"><table><thead><tr><th scope="col">Выборка</th><th scope="col">Танцы</th><th scope="col">wagglefit</th><th scope="col">Обратная формула</th></tr></thead>
+<tbody>
+<tr><td>США, Виргиния</td><td>859</td><td>568 м</td><td>66 м</td></tr>
+<tr><td>Британия, Суссекс</td><td>980</td><td>669 м</td><td>70 м</td></tr>
+<tr><td>Германия</td><td>56</td><td>1 323 м</td><td>146 м</td></tr></tbody></table></div>
+<figcaption>Медиана абсолютной ошибки в метрах. Данные из США и Великобритании входят в калибровку Schürch. Независимая проверка проведена в Германии.</figcaption></figure>
+<p>В <a href="https://doi.org/10.7717/peerj.11187">эксперименте Kohl и Rutschmann</a> 56 пчёл летали к кормушкам на девяти расстояниях вдоль одного маршрута в Германии. Обратная формула оказалась точнее для всех 56 пчёл. Этого достаточно, чтобы проверить направление зависимости. Для выбора универсальной модели нужны и другие маршруты.</p>
+<p>Длительность танца варьируется. Авторы исходной работы моделировали разные пробеги для каждого расстояния. Для 1,55 секунды медиана расстояний по весам симуляций равна 1 075 м. Центральные 90% веса лежат в пределах от 791 до 2 347 м. Простая обратная формула для пробегов короче 0,17 секунды даёт отрицательное расстояние.</p>
+<h2>Как это влияет на статью и карту?</h2>
+<p>В <a href="https://www.nature.com/articles/s42003-024-06987-9">статье Palmer и соавторов</a> модели по ульям сравнивали по длительности в секундах. На сохранённых параметрах мы воспроизвели выбор модели для всех 20 ульев. Заново модели не обучали.</p>
+<p>На снимках из-за сдвига точек меняется и то, какие из них попадают под облака. Только 45 танцев удалось проверить всеми четырьмя способами. На этой общей выборке совпадений с жёлтыми участками нет ни у одного способа.</p>
+<div class="actions"><a class="primary" href="https://github.com/astifer/waggle2map/tree/main/research/calibration">Полный отчёт <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="research/calibration/benchmark.csv">Сравнить модели (CSV)</a></div>
+</article>
+</div>
+</main>
+<script src="journal/calculator.js"></script>
+</body>
+</html>

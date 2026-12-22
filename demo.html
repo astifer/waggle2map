@@ -3,72 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can we find flowers by watching bees dance? · waggle2map</title>
+<title data-ru="Сравнение двух снимков · waggle2map">Can we find flowers by watching bees dance? · waggle2map</title>
 <meta name="description" content="Follow four honeybee dances from a hive in England to a field seen by Sentinel-2. Compare the April and June satellite images.">
 <meta property="og:title" content="Can we find flowers by watching bees dance?">
 <meta property="og:description" content="Explore four honeybee dances and two satellite images from southeast England.">
 <meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
 <style>
-*{box-sizing:border-box}
-:root{color:#272721;background:#f7f5ee;font:16px/1.5 system-ui,sans-serif;--rust:#a43f22;--muted:#5f5f55;--line:#ccc9bc}
-body{max-width:1180px;margin:auto;padding:0 4%}
-header,nav,.actions,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
-header,footer{justify-content:space-between;font-size:.89rem}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted)}
-a{color:inherit;text-underline-offset:4px}
-a:hover{color:var(--rust)}
-.brand{font:2rem Georgia,serif;letter-spacing:-.04em;text-decoration:none}
-em{color:var(--rust)}
-main{margin:44px 0;display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:center}
-h1{margin:0;font:normal 3.25rem/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
-p{margin:18px 0}
-.actions{margin-top:26px;gap:16px;font-weight:550}
-.primary{background:#272721;color:white;padding:11px 16px;text-decoration:none;border-radius:7px}
-.primary:hover{background:var(--rust);color:white}
-figure{margin:0}
+:root{--rust:var(--clay);--line:var(--rule);--muted:var(--quiet)}
+.demo,#findings{width:var(--wide);max-width:1140px;margin:48px auto;display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:center}
+.demo p{margin-top:19px;font-size:1.1rem}
+.demo h1{font-size:clamp(2.45rem,4.2vw,3.65rem)}
+.demo .actions{font-size:.97rem;gap:17px}
 .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .switch{display:flex;border:1px solid var(--line);border-radius:7px}
-button{border:none;background:none;color:inherit;font:inherit;cursor:pointer}
-button, label{font-size:.9rem;font-weight:550}
-button{padding:9px 13px;border-radius:6px}
-button:hover{background:#e6e2d4}
-button[aria-pressed=true]{background:#272721;color:white}
+button:not(.open-menu){border:none;background:none;color:inherit;font:inherit;cursor:pointer}
+button:not(.open-menu), label{font-size:.9rem;font-weight:550}
+button:not(.open-menu){padding:9px 13px;border-radius:6px}
+button:not(.open-menu):hover{background:#e6e2d4}
+button:not(.open-menu)[aria-pressed=true]{background:#272721;color:white}
 label{display:flex;gap:7px;align-items:center;cursor:pointer}
 input{margin:0;width:17px;height:17px;accent-color:var(--rust)}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-svg{display:block;width:100%;background:#344230;border-radius:5px}
-svg text{font:600 3.15px system-ui,sans-serif;fill:white;stroke:#222;stroke-width:.6;paint-order:stroke}
+.demo svg{display:block;width:100%;background:#344230;border-radius:5px}
+.demo svg text{font:600 3.15px system-ui,sans-serif;fill:white;stroke:#222;stroke-width:.6;paint-order:stroke}
 figcaption,small{color:var(--muted);font-size:.86rem;display:block}
 figcaption{margin-top:9px}
 #status{min-height:3em}
-#findings{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;border-top:1px solid var(--line);padding:25px 0 32px}
-h2{font:normal 2rem/1.15 Georgia,serif;letter-spacing:-.025em;margin:0}
+#findings{border-top:1px solid var(--line);padding-top:28px;align-items:start}
+
 #findings p{margin:0}
 #findings p+p{margin-top:12px}
-@media(max-width:950px){h1{font-size:2.55rem}main{gap:4%}nav{gap:16px}}
-@media(max-width:760px){
-body{max-width:600px;padding:0 18px}
-header{padding:14px 0}.brand{font-size:1.65rem}
-main,#findings{display:block}main{margin:24px 0}
-h1{font-size:2.3rem}h2{font-size:1.75rem;margin-bottom:14px}
-p{margin:13px 0}.actions{margin:18px 0 25px;font-size:.93rem}
-button,label{font-size:.82rem}button{padding:10px}
+
+
+@media(max-width:785px){
+ .demo,#findings{display:block;margin:30px auto}
+ .demo figure{margin-top:32px}
+ .demo h1{font-size:2.25rem}
+ #findings h2{margin-bottom:15px}
+ .demo button,.demo label{font-size:.84rem}
 }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="demo.html">waggle<em>2</em>map</a>
-  <nav aria-label="Project"><a href="https://github.com/astifer/waggle2map#readme">Read the study</a><a href="https://github.com/astifer/waggle2map">GitHub</a></nav>
-</header>
-<main>
-  <article>
-    <h1>Can we find flowers by watching <em>bees dance?</em></h1>
+<script src="journal/menu.js"></script>
+<main class="demo">
+  <article class="ru">
+    <h1>Как изменились поля за два месяца?</h1>
+    <p>18 апреля 2017 года в улье BEL в Англии записали пять танцев. Направление и длительность каждого пробега помогли оценить, куда летали пчёлы.</p>
+    <p>Для четырёх точек удалось проверить снимок следующего дня. Все четыре оказались в пределах <strong>60 метров</strong> от жёлтых участков. Переключите дату и посмотрите, как эти же поля выглядят в июне.</p>
+    <div class="actions"><a class="primary" href="satellite.html">Все 8 площадок</a><a href="map.html">Карта 20 ульев</a></div>
+  </article>
+  <article class="en">
+    <h1>How did the fields change in two months?</h1>
     <p>On 18 April 2017, researchers recorded five honeybee dances at hive BEL in southeast England. A dance’s angle suggests a direction. The duration of each waggle run helps estimate the distance.</p>
     <p>Four locations were clear enough to check. All four fell within <strong>60 metres</strong> of yellow vegetation on the next day’s satellite image. Try comparing the same fields in June.</p>
-    <div class="actions"><a class="primary" href="satellite.html">Explore 8 sites · RU</a><a href="index.html">Map of 20 hives · RU</a></div>
+    <div class="actions"><a class="primary" href="satellite.html">Explore 8 sites · RU</a><a href="map.html">Map of 20 hives · RU</a></div>
   </article>
   <figure>
     <div class="controls">
@@ -95,22 +87,43 @@ button,label{font-size:.82rem}button{padding:10px}
   </figure>
 </main>
 <section id="findings">
-  <h2>What happened at the other hives?</h2>
-  <div>
+  <h2 class="en">What happened at the other hives?</h2>
+  <div class="en">
     <p>Across eight hives, 6 of 74 estimates came within 200 metres of a yellow patch. Rotating the directions at random gave 1.76 matches on average. Four of the six matches came from BEL. The other two came from a single hive.</p>
     <p>Yellow vegetation can indicate mass flowering. It cannot tell us what the bees visited. Five of our six matches were farther away than the most distant feeder used to calibrate the model.</p>
   </div>
+  <h2 class="ru">Что показали другие ульи?</h2>
+  <div class="ru">
+    <p>В восьми ульях 6 из 74 оценок оказались в пределах 200 метров от жёлтых участков. При случайном повороте в среднем получалось 1,76 совпадения. Четыре совпадения дал BEL, два других — SOM.</p>
+    <p>Жёлтая растительность может указывать на массовое цветение. Куда прилетали пчёлы, мы точно не знаем. Пять из шести совпадений оказались дальше самой дальней кормушки, по которой строилась наша модель.</p>
+  </div>
 </section>
-<footer><a href="data/satellite/matches.csv">Per-dance results (CSV)</a><a href="https://github.com/astifer/waggle2map/blob/main/SATELLITE.md">Methods · RU</a><a href="https://doi.org/10.5281/zenodo.13736476">Source observations</a></footer>
+<div class="actions home">
+  <a href="research-01.html"><span class="en">Read the study</span><span class="ru">Читать исследование</span></a>
+  <a href="data/satellite/matches.csv" download><span class="en">Per-dance results</span><span class="ru">Результаты по танцам</span> (CSV)</a>
+  <a href="https://doi.org/10.5281/zenodo.13736476"><span class="en">Source observations</span><span class="ru">Исходные данные</span></a>
+</div>
 <script src="data/satellite/report.js"></script>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
 const spring = byId('april'), summer = byId('june'), mask = byId('mask');
 const photo = byId('photo'), overlay = byId('overlay'), statusText = byId('status');
-const caption = statusText.textContent;
+const russian = document.documentElement.lang === 'ru';
+const tr = (en, ru) => russian ? ru : en;
+if (russian) {
+  spring.textContent = '19 апреля';
+  summer.textContent = '18 июня';
+  mask.parentNode.lastChild.textContent = 'Возможное цветение в апреле';
+  document.querySelector('.switch').setAttribute('aria-label','Дата снимка');
+  byId('mapTitle').textContent = 'Четыре точки к югу от улья BEL';
+  byId('mapDesc').textContent = 'На обоих снимках показаны апрельские направления. Оранжевые точки примерно в километре от улья.';
+  document.querySelector('svg text').textContent = '500 м';
+  document.querySelector('figcaption small').textContent = 'Изменённые данные Copernicus Sentinel (2017) · 20 м на пиксель';
+}
+const caption = tr(statusText.textContent, 'Оранжевые точки показывают четыре оценки по апрельским танцам. Белые линии идут от улья.');
 const fallback = () => {
-  statusText.innerHTML = 'Image unavailable. <a href="figures/map.png">View both dates side by side.</a>';
+  statusText.innerHTML = russian ? 'Снимок недоступен. <a href="figures/map-ru.png">Сравнить обе даты.</a>' : 'Image unavailable. <a href="figures/map.png">View both dates side by side.</a>';
 };
 function render(june) {
   spring.setAttribute('aria-pressed', String(!june));
@@ -119,7 +132,9 @@ function render(june) {
   // Selecting a spring-only overlay always restores the corresponding image.
   if (june) mask.checked = false;
   overlay.setAttribute('visibility', mask.checked ? 'visible' : 'hidden');
-  statusText.textContent = june ? 'The orange dots still show the April estimates. Look at the change in colour around them two months later.' :
+  statusText.textContent = russian ? (june ? 'Точки те же, что и в апреле. Посмотрите, как изменился цвет полей вокруг них.' :
+    mask.checked ? 'Жёлтым выделены участки возможного цветения, серым — облака и пропуски. Оранжевые точки показывают оценки.' : caption) :
+    june ? 'The orange dots still show the April estimates. Look at the change in colour around them two months later.' :
     mask.checked ? 'Yellow marks possible flowering in April. Grey marks areas excluded for clouds or other gaps. Orange dots show the four estimates.' : caption;
 }
 spring.onclick = () => render(false);
@@ -139,7 +154,7 @@ if (typeof SATELLITE !== 'undefined') {
   for (const {x,y} of dots) mark('line', {x1:cx, y1:cy, x2:x, y2:y, stroke:'#fffbed', 'stroke-width':0.45});
   for (const {x,y} of dots) mark('circle', {cx:x, cy:y, r:1.26, fill:'#ec7341', stroke:'#fff', 'stroke-width':0.4});
   mark('circle', {cx, cy, r:1.65, fill:'#272721', stroke:'#fff', 'stroke-width':0.5});
-  mark('text', {x:cx+3, y:cy+1}, 'Hive BEL');
+  mark('text', {x:cx+3, y:cy+1}, tr('Hive BEL','Улей BEL'));
   render(false);
 } else {
   spring.disabled = summer.disabled = mask.disabled = true;

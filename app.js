@@ -29,7 +29,7 @@ function press(parent,value){
  for(const b of $(parent).querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.v===value));
 }
 function tab(id){
- for(const b of document.querySelectorAll('nav button')){
+ for(const b of document.querySelectorAll('nav button[data-tab]')){
   const active=b.dataset.tab===id;
   $(b.dataset.tab).hidden=!active;
   b.setAttribute('aria-pressed',String(active));
@@ -37,7 +37,7 @@ function tab(id){
  window.scrollTo(0,0);
  if(id==='atlas') resize();
 }
-for(const b of document.querySelectorAll('nav button')) b.onclick=()=>tab(b.dataset.tab);
+for(const b of document.querySelectorAll('nav button[data-tab]')) b.onclick=()=>tab(b.dataset.tab);
 for(const kind of ['Urban','Rural']){
  const g=document.createElement('optgroup');g.label=area(kind);
  for(const [name,row] of Object.entries(groups)) if(row.area===kind) g.append(new Option(name+' · '+area(kind).toLowerCase(),name));

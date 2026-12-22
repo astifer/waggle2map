@@ -1,6 +1,9 @@
 [English](README.md) · **Русский**
 
-[**Сравнить спутниковые снимки**](https://astifer.github.io/waggle2map/satellite.html) · [Карта 20 ульев](https://astifer.github.io/waggle2map/)
+| [Обзор](https://astifer.github.io/waggle2map/?lang=ru) | [Демо](https://astifer.github.io/waggle2map/demo.html?lang=ru) | [Исследование 01](https://astifer.github.io/waggle2map/research-01.html?lang=ru) | [Исследование 02](https://astifer.github.io/waggle2map/research-02.html?lang=ru) | [Методика](https://astifer.github.io/waggle2map/methods.html?lang=ru) |
+| :---: | :---: | :---: | :---: | :---: |
+
+[Карта 20 ульев](https://astifer.github.io/waggle2map/map.html?lang=ru) · [Спутниковые снимки](https://astifer.github.io/waggle2map/satellite.html?lang=ru)
 
 ![waggle2map — Можно ли найти цветы по танцу пчелы?](figures/cover-ru.png)
 
@@ -47,7 +50,7 @@
 
 ## Как посмотреть данные
 
-Для работы без интернета скачайте и распакуйте репозиторий. Откройте **[satellite.html](satellite.html)** в браузере, чтобы сравнить апрель с июнем, отключить цветовую маску или переключить модель расстояния. В **[index.html](index.html)** можно изучить танцы из всех 20 ульев. Обе страницы работают без интернета.
+Для работы без интернета скачайте и распакуйте репозиторий. Откройте **[satellite.html](satellite.html)** в браузере, чтобы сравнить апрель с июнем, отключить цветовую маску или переключить модель расстояния. В **[map.html](map.html)** можно изучить танцы из всех 20 ульев. Обе страницы работают без интернета.
 
 [Руководство по карте](GUIDE_RU.md) · [Протокол исследования](SATELLITE.md) · [Результаты по каждому танцу](data/satellite/matches.csv) · [Отбор снимков](data/satellite/scenes.json) · [Код анализа](scripts/verify.py)
 

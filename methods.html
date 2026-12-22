@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ru="Данные и методика · waggle2map">Data and methods · waggle2map</title>
+<meta name="description" content="Sources, methods and reproducible analyses for waggle2map.">
+<meta property="og:title" content="Data and methods · waggle2map">
+<meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main>
+<div class="en">
+<article class="story">
+<h1>Data and methods</h1>
+<p class="intro">Each step from a dance to a satellite pixel introduces uncertainty. Here is how to trace the observations and repeat the two studies.</p>
+<h2>From a dance to a bearing</h2>
+<p>In 2017, researchers recorded 2,827 dances at 20 English hives. We add the sun’s azimuth to the waggle angle and wrap the result to 360°. Three records lack a solar azimuth, leaving 2,824 directions.</p>
+<ul>
+<li><a href="https://doi.org/10.1111/1365-2664.14011">Samuelson et al. study</a> · <a href="https://zenodo.org/records/13736476">Palmer’s archive</a></li>
+<li><a href="data/observations.csv" download>Dance observations (CSV)</a> · <a href="data/source.xlsx" download>Original workbook (XLSX)</a></li>
+</ul>
+<h2>From a bearing to a field</h2>
+<p>The map starts with the original wagglefit conversion. The satellite study estimates distances using Virginia feeders and projects them from each hive on WGS84. The predictions depend on the calibration you choose.</p>
+<p>We select the closest Sentinel-2 scene within five days with at least 70% usable coverage inside 4.5 km of the hive. We check a 200 m neighbourhood around each prediction and exclude points near clouds, shadows or missing data. All comparisons use 20 m pixels.</p>
+<ul>
+<li><a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a">Sentinel-2 L2A</a> · <a href="data/satellite/scenes.json">Scene selection (JSON)</a></li>
+<li><a href="https://github.com/astifer/waggle2map/blob/main/SATELLITE.md">Full protocol (Russian)</a> · <a href="https://github.com/astifer/waggle2map/blob/main/scripts/verify.py">Spatial test</a></li>
+</ul>
+<h2>Checking the conversion</h2>
+<p>We reconstructed the calibration from a saved model and compared distance estimates with known feeder locations. The independent German sample covers one flight route, with feeders from 100 to 1,700 metres.</p>
+<ul>
+<li><a href="https://doi.org/10.7294/tnm4-9123">Schürch et al. (2019)</a> · <a href="https://doi.org/10.7717/peerj.11187">Kohl &amp; Rutschmann (2021)</a></li>
+<li><a href="https://github.com/astifer/waggle2map/blob/main/research/calibration/audit.py">Reproduction script</a> · <a href="research/calibration/likelihood.csv">Site likelihoods (CSV)</a></li>
+</ul>
+<details>
+<summary>Reproduce the analyses locally</summary>
+<p>From the repository root, use Python 3.13 and uv. Run these commands in order. The calibration check downloads about 140 MB of public data on the first run.</p>
+<p><code>uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py</code></p>
+<p><code>uv run --python 3.13 --with-requirements research/calibration/requirements.txt python research/calibration/audit.py --download</code></p>
+<p><code>uv run --python 3.13 --with-requirements requirements-satellite.txt python research/calibration/satellite_check.py</code></p>
+</details>
+<div class="actions"><a class="primary" href="research-01.html">Read the first study <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="https://github.com/astifer/waggle2map">Browse the source</a></div>
+</article>
+</div>
+<div class="ru">
+<article class="story">
+<h1>Данные и методика</h1>
+<p class="intro">На каждом шаге от танца до пикселя на снимке есть неопределённость. Здесь собраны исходные данные и инструкции, чтобы повторить оба исследования.</p>
+<h2>От танца к направлению</h2>
+<p>В 2017 году исследователи записали 2 827 танцев в 20 ульях Англии. К углу пробега прибавляем азимут Солнца и приводим результат к диапазону от 0° до 360°. Для трёх танцев азимут неизвестен. Остаётся 2 824 направления.</p>
+<ul>
+<li><a href="https://doi.org/10.1111/1365-2664.14011">Статья Samuelson и соавторов</a> · <a href="https://zenodo.org/records/13736476">Архив Palmer</a></li>
+<li><a href="data/observations.csv" download>Наблюдения (CSV)</a> · <a href="data/source.xlsx" download>Исходная таблица (XLSX)</a></li>
+</ul>
+<h2>От направления к полю</h2>
+<p>На карте по умолчанию используется исходная формула wagglefit. В спутниковой проверке мы оценили расстояния по кормушкам из Виргинии и отложили их от каждого улья на эллипсоиде WGS84. Результат чувствителен к выбору формулы.</p>
+<p>Выбираем ближайшую по дате сцену Sentinel-2 в пределах пяти дней. В радиусе 4,5 км от улья нужно не менее 70% пригодной площади. Проверяем окрестность каждой точки в радиусе 200 м, исключая точки рядом с облаками, тенями и пропусками. Размер пикселя составляет 20 м.</p>
+<ul>
+<li><a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a">Sentinel-2 L2A</a> · <a href="data/satellite/scenes.json">Отбор сцен (JSON)</a></li>
+<li><a href="https://github.com/astifer/waggle2map/blob/main/SATELLITE.md">Полный протокол</a> · <a href="https://github.com/astifer/waggle2map/blob/main/scripts/verify.py">Код проверки</a></li>
+</ul>
+<h2>Проверка формулы</h2>
+<p>Мы восстановили калибровку по сохранённой модели и сопоставили оценки с известными расстояниями до кормушек. Независимая немецкая выборка охватывает один маршрут с кормушками на расстояниях от 100 до 1 700 метров.</p>
+<ul>
+<li><a href="https://doi.org/10.7294/tnm4-9123">Schürch et al. (2019)</a> · <a href="https://doi.org/10.7717/peerj.11187">Kohl &amp; Rutschmann (2021)</a></li>
+<li><a href="https://github.com/astifer/waggle2map/blob/main/research/calibration/audit.py">Скрипт проверки</a> · <a href="research/calibration/likelihood.csv">Правдоподобие по площадкам (CSV)</a></li>
+</ul>
+<details>
+<summary>Как повторить расчёты локально</summary>
+<p>В корне репозитория запустите команды по порядку с Python 3.13 и uv. При первом запуске проверки калибровки загрузится около 140 МБ открытых данных.</p>
+<p><code>uv run --python 3.13 --with-requirements requirements-satellite.txt python scripts/verify.py</code></p>
+<p><code>uv run --python 3.13 --with-requirements research/calibration/requirements.txt python research/calibration/audit.py --download</code></p>
+<p><code>uv run --python 3.13 --with-requirements requirements-satellite.txt python research/calibration/satellite_check.py</code></p>
+</details>
+<div class="actions"><a class="primary" href="research-01.html">Первое исследование <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="https://github.com/astifer/waggle2map">Код на GitHub</a></div>
+</article>
+</div>
+</main>
+
+</body>
+</html>

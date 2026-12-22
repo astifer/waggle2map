@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ru="Что увидел спутник на следующий день после танцев · waggle2map">What a satellite saw the day after the dances · waggle2map</title>
+<meta name="description" content="Comparing dance directions with yellow vegetation in Sentinel-2 images from England.">
+<meta property="og:title" content="What a satellite saw the day after the dances · waggle2map">
+<meta property="og:image" content="https://astifer.github.io/waggle2map/figures/cover.png">
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/story.css">
+</head>
+<body>
+<script src="journal/menu.js"></script>
+<main>
+<div class="en">
+<article class="story">
+<h1>What a satellite saw the day after the dances</h1>
+<p class="intro">On 18 April 2017, four dances pointed south from a hive in southeast England. The next day, Sentinel-2 photographed the fields.</p>
+<figure>
+  <img src="figures/map.png" alt="Four estimated destinations overlap yellow vegetation in April. The same fields appear green in June.">
+  <figcaption>The orange dots mark the same four estimates on both dates. Contains modified Copernicus Sentinel data (2017).</figcaption>
+</figure>
+<p>Researchers recorded five dances at hive BEL that day. Each waggle run gave us two clues. The angle told us which way to look relative to the sun, and the duration let us estimate how far to go.</p>
+<p>Clouds and missing pixels left too little clear ground to evaluate one location. The other four fell within 60 metres of yellow vegetation, about a kilometre from the hive. You can <a href="demo.html">switch between April and June</a> to see how the fields changed.</p>
+<h2>Would a random direction work as well?</h2>
+<p>We started with <a href="https://zenodo.org/records/13736476">2,827 dances from 20 hives</a>. Of 452 rural spring dances, 125 had suitable satellite images within five days. After checking image quality around each estimated destination, 74 remained across eight hives.</p>
+<p>We counted a match within 200 metres of a yellow patch. Then we rotated all bearings at each hive together, preserving the estimated distances and the angles between dances.</p>
+<figure>
+  <img src="figures/rates.png" alt="Six of 74 matched. Excluding BEL, two of 70 matched.">
+  <figcaption>We used 9,999 random rotations to estimate how often directions alone could produce the observed overlap.</figcaption>
+</figure>
+<h2>One hive changes the result</h2>
+<p>We saw six matches against an average of 1.76 under random rotations. Four came from BEL. The other two came from SOM. Removing BEL raised the one-sided p-value from 0.041 to 0.182.</p>
+<p>Yellow fields can indicate mass flowering. We still need dated field surveys to establish which plants flowered and whether bees visited them. Five matches also lie beyond the longest distance used to fit our Virginia calibration. That prompted a <a href="research-02.html">second look at the distance calculation</a>.</p>
+<div class="actions"><a class="primary" href="satellite.html">Explore 8 sites · RU <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="data/satellite/matches.csv">Download results (CSV)</a></div>
+</article>
+</div>
+<div class="ru">
+<article class="story">
+<h1>Что увидел спутник на следующий день после танцев</h1>
+<p class="intro">18 апреля 2017 года четыре танца пчёл указали на юг от улья на юго-востоке Англии. На следующий день поля снял спутник Sentinel-2.</p>
+<figure>
+  <img src="figures/map-ru.png" alt="В апреле четыре точки попали рядом с жёлтыми участками. В июне поля стали зелёными.">
+  <figcaption>На обоих снимках оранжевым отмечены одни и те же четыре точки. Использованы изменённые данные Copernicus Sentinel за 2017 год.</figcaption>
+</figure>
+<p>В тот день исследователи записали пять танцев в улье BEL. Угол виляющего пробега подсказывает направление относительно солнца, а длительность позволяет оценить расстояние.</p>
+<p>Вокруг одной точки облака и пропуски на снимке оставили слишком мало места для проверки. Остальные четыре оказались в пределах 60 метров от жёлтых участков растительности примерно в километре от улья. В <a href="demo.html">интерактивном сравнении</a> можно переключаться между апрелем и июнем.</p>
+<h2>А если выбрать направление наугад?</h2>
+<p>В <a href="https://zenodo.org/records/13736476">исходных данных</a> было 2 827 танцев из 20 ульев. Мы отобрали 452 весенних танца в сельской местности. Для 125 нашлись снимки с разницей до пяти дней. После проверки качества снимка вокруг каждой точки осталось 74 танца из восьми ульев.</p>
+<p>За совпадение принимали расстояние до жёлтого участка в пределах 200 метров. Затем поворачивали все направления одного улья на случайный угол, сохраняя расстояния и углы между танцами.</p>
+<figure>
+  <img src="figures/rates-ru.png" alt="Шесть совпадений из 74. Без BEL осталось два из 70.">
+  <figcaption>Мы повторили случайный поворот 9 999 раз, чтобы проверить, как часто такие совпадения возникают случайно.</figcaption>
+</figure>
+<h2>Один улей меняет вывод</h2>
+<p>Получилось шесть совпадений при среднем случайном результате 1,76. Четыре дал BEL, ещё два — SOM. Без BEL одностороннее p-значение выросло с 0,041 до 0,182.</p>
+<p>Жёлтые поля могут указывать на массовое цветение. Чтобы узнать, что именно цвело и куда прилетали пчёлы, нужны наблюдения на земле в те же даты. Пять совпадений оказались дальше самой дальней кормушки в Виргинии. Это побудило нас <a href="research-02.html">перепроверить расчёт расстояний</a>.</p>
+<div class="actions"><a class="primary" href="satellite.html">Изучить 8 площадок <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a href="data/satellite/matches.csv">Скачать результаты (CSV)</a></div>
+</article>
+</div>
+</main>
+
+</body>
+</html>

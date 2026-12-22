@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeeMaps · Карта пчелиных танцев</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journal/menu.css">
+<link rel="stylesheet" href="journal/tools.css">
+<body>
+<script src="journal/menu.js"></script>
+<header>
+ <nav><button data-tab="atlas" aria-pressed="true">Карта</button><a href="satellite.html">Спутник</a><button data-tab="tests">Гипотезы</button><button data-tab="about">Методика</button></nav>
+ <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать </span>CSV</button>
+</header>
+<main id="atlas">
+ <aside>
+  <section class="selection">
+   <label for="site">Улей</label>
+   <select id="site"></select>
+   <div class="sub" id="info"></div>
+   <div class="row"><b>Период · 2017</b><button id="reset">Весь сезон</button></div>
+   <div id="months"></div>
+   <label for="day" class="sr">День наблюдения</label><select id="day"></select>
+   <div class="switch" id="pollen"><button data-v="all" aria-pressed="true">Все</button><button data-v="1">С пыльцой</button><button data-v="0">Без пыльцы</button></div>
+  </section>
+  <section id="summary" aria-live="polite"></section>
+  <section id="details"></section>
+ </aside>
+ <div id="map">
+  <canvas id="canvas" tabindex="0" aria-label="Карта танцев. Стрелки сдвигают карту, плюс и минус меняют масштаб. Для выбора точки используйте список танцев."></canvas>
+  <div id="layers" class="switch box"><button data-v="rays" aria-pressed="true">Направления</button><button data-v="dots">Точки</button><button data-v="density">Плотность</button></div>
+  <div id="zoom" class="box"><button id="plus" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="minus" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="center" title="Показать все точки улья" aria-label="Показать все точки улья"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div>
+  <div id="tooltip" hidden></div>
+  <div class="box" id="legend"></div>
+  <div id="attr"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+ </div>
+</main>
+<main id="tests" hidden class="page">
+ <h1>Гипотезы</h1>
+ <p class="intro">20 ульев на юго-востоке Англии, апрель — сентябрь 2017 года. Обе проверки используют весь сезон независимо от фильтров карты.</p>
+ <article><h2>За городом пчёлы указывают на более далёкие места?</h2>
+ <div id="result1"></div>
+ <div class="key"><span><i></i>Город</span><span><i class="rural"></i>Сельская местность</span></div>
+ <div id="bars"></div>
+ <p class="sub">Медиана длительности виляющего пробега в каждом улье, в секундах. Нажмите на строку, чтобы открыть улей на карте.</p>
+ <details><summary>Как сравнивали группы</summary><p>Взяли все 2 827 танцев, включая три без азимута. Сначала нашли медиану в каждом улье, затем усреднили 10 значений в каждой группе. Все ульи имеют одинаковый вес. При любой общей возрастающей линейной калибровке знак разницы сохраняется.</p>
+ <p>Двусторонняя проверка перебирает все 184 756 способов разделить ульи на две группы по 10. В 4 112 случаях модуль разницы был не меньше наблюдаемого. Предполагаем взаимозаменяемость ульев при нулевой гипотезе. Места выбирали без рандомизации, а даты наблюдений различаются. Связь может зависеть от сезона и географии. Это самостоятельный упрощённый анализ уже изученного эффекта.</p></details></article>
+ <article><h2>В один день пчёлы чаще указывают в одну сторону?</h2><div id="result2"></div>
+ <div id="comparison"></div>
+ <p>Такое совпадение может объясняться одновременным цветением или погодой. Оно само по себе не доказывает, что одна пчела последовала совету другой.</p>
+ <details><summary>Как перемешивали даты</summary><p>Для каждого улья берём все пары разных танцев в один день и усредняем косинус разницы азимутов. Совпадение даёт 1, прямой угол даёт 0, противоположные направления дают −1. Дни с большим числом пар имеют больший вес внутри улья. Затем берём среднее по 20 ульям.</p>
+ <p>Перемешиваем направления внутри каждого улья, сохраняя число танцев по датам и общий набор направлений. Проверка односторонняя, 9 999 перемешиваний с начальным значением 2017. В дополнительной проверке перемешиваем только внутри одного месяца и улья. Если за месяц есть всего один день наблюдений, его вклад в показатель остаётся постоянным. Даже такой контроль не исключает кратковременное цветение или повторные танцы одной особи.</p></details></article>
+ <p class="sub">Обе гипотезы исследовательские. Значения p приведены без поправки на множественные сравнения. <a href="data/results.json" download>Результаты в JSON</a></p>
+</main>
+<main id="about" hidden class="page">
+ <h1>Как читать карту</h1>
+ <p class="intro">Один танец даёт направление и оценку расстояния от улья. Луч показывает, куда указывает пчела. Фактическую траекторию полёта и вид растения по этим данным установить нельзя.</p>
+ <article><h2>Измерения</h2><p>В <a href="https://zenodo.org/records/13736476">таблице Samuelson и соавторов из архива wagglefit</a> за 2017 год есть 2 827 наблюдений из 20 ульев. Для трёх танцев BUR и ROT не указан азимут Солнца. Они участвуют только в сравнении длительности. Номер танца совпадает со строкой листа Excel.</p>
+ <p>К углу пробега относительно вертикали прибавляем азимут Солнца из таблицы и приводим результат к диапазону от 0° до 360°. Север вверху, восток справа. Флаг пыльцы означает, что наблюдатель отметил пыльцу на пчеле. Отсутствие отметки не подтверждает сбор нектара.</p></article>
+ <article><h2>От секунд до километров</h2>
+ <p>По умолчанию используем формулу из <a href="https://github.com/joseph-palmer/wagglefit/blob/v1.0.0/R/utils.R">функции calc_dist проекта wagglefit</a>. При проверке на кормушках в Виргинии медианная ошибка составила 568 м. На вкладке <a href="satellite.html">Спутник</a> доступна отдельная калибровка по этим кормушкам. <a href="research-02.html?lang=ru">Проверка формулы по трём странам</a> показала, что в исходной функции, вероятно, перепутано направление зависимости. Абсолютные расстояния чувствительны к калибровке, особенно при длинных пробегах. Оценки могут отличаться от результатов <a href="https://doi.org/10.1111/1365-2664.14011">исходной статьи</a>.</p>
+ <form id="calibrate"><label>Смещение, км<input id="intercept" type="number" required min="0" max="2" step="any" value="0.17"></label><strong>+</strong><label>Коэффициент, км/с<input id="slope" type="number" required min="0.01" max="5" step="any" value="1.38"></label><button>Применить</button><button id="defaults" type="button">Сбросить</button></form>
+ <p class="sub" id="formula"></p>
+ <p>Координаты считаем на сфере радиусом 6 371 км. Плотность сглаживает конечные точки ядром с шириной 200 м и нормируется на максимум в выборке. Это карта повторяемости сигналов. У каждой точки есть неопределённость, которую сглаживание не оценивает.</p></article>
+ <article><h2>Данные и выгрузка</h2><p>Кнопка CSV выгружает танцы, прошедшие фильтры карты, с расчётными координатами. Для повторения тестов используйте <a href="data/observations.csv" download>все наблюдения</a> или <a href="data/source.xlsx" download>исходный Excel</a>.</p>
+ <p>Приложение работает локально. Современная подложка <a href="https://openfreemap.org/">OpenFreeMap</a> покрывает районы ульев с разной детализацией. За пределами этих фрагментов остаются только измерения. По современной карте нельзя проверить, что цвело на месте в 2017 году.</p></article>
+</main>
+<script src="data/study.js"></script><script src="data/basemap.js"></script><script src="app.js"></script>
+</body>
+</html>
