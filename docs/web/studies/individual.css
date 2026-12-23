@@ -1,0 +1,17 @@
+#plot{background:var(--cream)}
+#plot text{font:15px var(--sans);fill:var(--quiet)}
+#plot .north{font-weight:600;fill:var(--coal)}
+#note{margin-top:14px;font-size:14px;line-height:1.55;color:var(--quiet)}
+#gain.positive{color:#226953}
+#gain.negative{color:var(--clay)}
+#record{font-weight:550}
+.legend span{white-space:nowrap}
+.scores td{font-variant-numeric:tabular-nums}
+.scores tbody tr:nth-child(4){font-weight:600}
+@media(max-width:650px){
+ #plot text{font-size:23px}
+ .legend{gap:1px 14px}
+ .controls label{gap:4px}
+ #note{font-size:13px}
+ .metrics{margin:16px 0}
+}

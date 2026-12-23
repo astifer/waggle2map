@@ -5,7 +5,7 @@ import json
 import numpy as np
 from scipy.stats import spearmanr
 from scipy.spatial.distance import cdist
-from analyze import ROOT, tail, holm, sessions, summarize
+from analyze import PUBLIC, ROOT, tail, holm, sessions, summarize
 from probability import mass
 
 class FieldTests(unittest.TestCase):
@@ -31,8 +31,8 @@ class FieldTests(unittest.TestCase):
         self.assertEqual([result[k]['days'] for k in ['H1','H2','H3']],[13,7,9])
 
     def test_maps_and_endpoints(self):
-        maps=json.loads((ROOT/'maps.js').read_text().split('=',1)[1].strip().rstrip(';'))
-        with (ROOT/'sessions.csv').open() as f:table=list(csv.DictReader(f))
+        maps=json.loads((PUBLIC/'maps.js').read_text().split('=',1)[1].strip().rstrip(';'))
+        with (PUBLIC/'sessions.csv').open() as f:table=list(csv.DictReader(f))
         self.assertEqual(len(maps),13)
         with np.load(ROOT/'probability.npz') as raw:
             for row,m in zip(table,maps,strict=True):

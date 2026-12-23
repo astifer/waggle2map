@@ -1,0 +1,22 @@
+{
+  "personal": {
+    "actual": 88.69147970999768,
+    "shuffled_median": 91.2296044172682,
+    "shuffled_interval": [
+      88.56426497946822,
+      93.4506869043839
+    ],
+    "as_good": 33,
+    "draws": 1000
+  },
+  "personal_history": {
+    "actual": 72.11989462981613,
+    "shuffled_median": 74.1847352234059,
+    "shuffled_interval": [
+      71.7997816352497,
+      76.7112673581038
+    ],
+    "as_good": 54,
+    "draws": 1000
+  }
+}

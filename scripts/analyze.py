@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parents[1] / "docs/data"
 SEED = 2017
 REPEATS = 9999
 

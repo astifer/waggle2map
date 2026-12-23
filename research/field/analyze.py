@@ -10,6 +10,7 @@ from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter
 
 ROOT = Path(__file__).resolve().parent
+PUBLIC = ROOT.parents[1] / 'docs/research/field'
 def read(prefix):
     with next((ROOT/'raw').glob(prefix+'*.csv')).open(encoding='latin1') as f:
         return list(csv.DictReader(f))
@@ -47,7 +48,7 @@ def holm(p):
     vals=np.minimum(1,np.maximum.accumulate(np.asarray(p)[order]*np.arange(len(p),0,-1)))
     return vals[np.argsort(order)].tolist()
 def writecsv(path,rows):
-    with (ROOT/path).open('w',newline='') as f:
+    with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
@@ -145,10 +146,10 @@ def sessions(lag=7,radius=200,units='seconds',bounds=1500,fixyear=False,shift=0,
                          mass=float(h.sum()),origin=site['UTMCoordinates'],points=points.tolist(),
                          dances=xy(z).round(2).tolist(),grid=np.round(show.ravel()*1e8).astype(int).tolist()))
     if save:
-        writecsv('dances.csv',by_dance)
-        writecsv('flowers.csv',by_point)
+        writecsv(ROOT/'dances.csv',by_dance)
+        writecsv(ROOT/'flowers.csv',by_point)
         np.savez_compressed(ROOT/'probability.npz',**arrays)
-        (ROOT/'maps.js').write_text('const FIELD_MAPS='+json.dumps(maps,separators=(',',':'))+';\n')
+        (PUBLIC/'maps.js').write_text('const FIELD_MAPS='+json.dumps(maps,separators=(',',':'))+';\n')
     return out
 def summarize(items):
     result={'dances':sum(r['n'] for r in items),'sessions':len(items)}
@@ -181,7 +182,7 @@ def main():
                 row[k+'_null']=None if v is None else round(float(v.mean()),5)
             else:row[k]=v
         table.append(row)
-    writecsv('sessions.csv',table)
+    writecsv(PUBLIC/'sessions.csv',table)
     results={'primary':summarize(base)}
     for name in sorted({r['site'] for r in base}):
         results[name]=summarize([r for r in base if r['site']==name])

@@ -1,4 +1,4 @@
-// Public URLs stay at the root so old links, GitHub Pages and file:// share one layout.
+// Public URLs stay at the site root so old links, GitHub Pages and file:// share one layout.
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
   const ru = new URLSearchParams(location.search).get('lang') === 'ru';
@@ -17,6 +17,7 @@
     ['research-04.html', 'Feeder accuracy', 'Точность прогноза'],
     ['research-05.html', 'Counting feeders', 'Поиск нескольких кормушек'],
     ['research-06.html', 'History and satellite imagery', 'История танцев и спутник'],
+    ['research-07.html', 'Individual bees', 'Почерк пчелы'],
     ['methods.html', 'Methods', 'Методика'],
     ['map.html', 'Map', 'Карта'],
     ['satellite.html', 'Satellite', 'Спутник']

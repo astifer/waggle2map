@@ -2,7 +2,7 @@ import csv
 import json
 import unittest
 import numpy as np
-from analyze import HERE,SRC,compose,data,stack,folds,history,reweight,pixels,decode,predict,summarise
+from analyze import PUBLIC, compose,data,stack,folds,history,reweight,pixels,decode,predict,summarise
 
 
 class Landscape(unittest.TestCase):
@@ -12,7 +12,7 @@ class Landscape(unittest.TestCase):
         cls.out,cls.n,cls.maps,cls.cover=predict(cls.d)
 
     def test_research04(self):
-        with (SRC/'history.csv').open() as f:
+        with (PUBLIC.parent/'targets/history.csv').open() as f:
             rows={r['dance']:r for r in csv.DictReader(f)}
         for i,code in enumerate(self.d['id']):
             a=rows[code]
@@ -75,7 +75,7 @@ class Landscape(unittest.TestCase):
         self.assertEqual(r['combined']['within100'],537)
         self.assertEqual(r['combined']['eligible'],843)
         self.assertEqual(r['paired']['better']+r['paired']['worse'],843)
-        ui=json.loads((HERE/'view.js').read_text().split('=',1)[1].strip()[:-1])
+        ui=json.loads((PUBLIC/'view.js').read_text().split('=',1)[1].strip()[:-1])
         rows=[r for g in ui['groups'].values() for r in g['rows']]
         self.assertEqual(len(set(r['id'] for r in rows)),859)
         for key in ('single','history','image','combined'):

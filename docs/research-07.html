@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ru="У каждой пчелы свой почерк? · waggle2map">Does each bee have a signature? · waggle2map</title>
+<meta name="description" content="Explore 859 dances by 73 individually marked bees and test whether learning a bee’s past errors improves the next location estimate.">
+<link rel="stylesheet" href="web/shared/menu.css">
+<link rel="stylesheet" href="web/shared/story.css">
+<link rel="stylesheet" href="web/shared/lab.css">
+<link rel="stylesheet" href="web/studies/individual.css">
+</head>
+<body>
+<script src="web/shared/menu.js"></script>
+<main class="story">
+<div class="kicker">Research 07 &nbsp; / &nbsp; Virginia &nbsp; · &nbsp; 2017</div>
+<h1 class="en">Does each bee have a signature?</h1><h1 class="ru">У каждой пчелы свой почерк?</h1>
+<p class="intro en">We followed 73 marked bees across 859 dances. Learning each bee’s habits from dances alone reduced the median miss by less than a metre when we already knew the hive’s recent dances.</p>
+<p class="intro ru">У нас 859 танцев от 73 меченых пчёл. Когда мы уже знали, что танцевали в улье за последние десять минут, учёт почерка каждой пчелы сократил медианный промах меньше чем на метр.</p>
+<figure>
+<div class="lab">
+<div class="controls">
+<label><span class="en">Bee · hive</span><span class="ru">Пчела · улей</span><select id="bee"></select></label>
+<label><span class="en">Starting estimate</span><span class="ru">Исходный прогноз</span><select id="base"></select></label>
+<label><span class="en">Personal profile based on</span><span class="ru">Данные для поправки</span><select id="model"></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div><strong id="before"></strong><span class="en">original miss</span><span class="ru">до поправки</span></div>
+<div><strong id="after"></strong><span class="en">personalised miss</span><span class="ru">после поправки</span></div>
+<div><strong id="gain"></strong><span class="en">metres saved</span><span class="ru">выигрыш</span></div>
+</div>
+<svg id="plot" role="img" viewBox="0 0 780 290"></svg>
+<div class="legend">
+<span><i>⬢</i> <span class="en">Hive</span><span class="ru">Улей</span></span>
+<span><i>⊕</i> <span class="en">Feeder</span><span class="ru">Кормушка</span></span>
+<span><i>◆</i> <span class="en">With profile</span><span class="ru">С поправкой</span></span>
+<span><i>○</i> <span class="en">Original</span><span class="ru">Исходный прогноз</span></span>
+</div>
+<div class="inspect"><label id="record" for="row"></label><input id="row" type="range" min="0" step="1"><output id="miss" for="row"></output></div>
+<p id="note"></p>
+</div>
+<figcaption class="en">Move the slider through the selected bee’s dances. North is up. The dashed lines show errors in the estimates. The feeder was placed by researchers. No flight path was recorded.</figcaption>
+<figcaption class="ru">Перемещайте ползунок по танцам выбранной пчелы. Север сверху. Пунктир соединяет прогнозы с кормушкой, которую поставили исследователи. Маршрут полёта неизвестен.</figcaption>
+</figure>
+<h2 class="en">1. Keeping up with the sun</h2><h2 class="ru">1. Успевают ли пчёлы за Солнцем?</h2>
+<p class="en">On 26 July, bee g27 danced twice for feeder 9, at 12:49 and 13:29. The sun’s bearing changed by 28.8°. Her angle shifted back by 27.4°. The decoded directions were only 1.4° apart. Both estimates still missed the feeder by over 180 m.</p>
+<p class="ru">26 июля пчела g27 танцевала для кормушки № 9 в 12:49 и 13:29. Азимут Солнца изменился на 28,8°, угол танца сдвинулся в обратную сторону на 27,4°. Направления на карте разошлись всего на 1,4°. При этом оба прогноза по одному танцу промахнулись больше чем на 180 м.</p>
+<p class="en">For a systematic check we took the first and last dances by the same bee for the same feeder each day. In 127 pairs with at least 10° of solar movement, the median discrepancy fell from 23.0° to 8.9° after solar correction. The archive gives one mean angle per dance.</p>
+<p class="ru">Для общей проверки взяли первый и последний танцы каждой пчелы за день для одной и той же кормушки. В 127 парах со сдвигом азимута Солнца от 10° медианное расхождение после поправки сократилось с 23,0° до 8,9°. В архиве есть только средний угол каждого танца.</p>
+<h2 class="en">2. A fast or slow clock?</h2><h2 class="ru">2. У кого спешат часы?</h2>
+<p class="en">If a bee consistently runs early or late, her angular error might grow as the sun moves faster. For 26 bees we could check this relationship on multiple days. Only 14 kept the same sign between their first and last eligible day. On 343 later dances, adding a rate term to a fixed personal offset changed the median angular error from 8.4° to 8.0°. We found little evidence for a stable clock error.</p>
+<p class="ru">Если пчела постоянно опережает Солнце или отстаёт, её ошибка в градусах может расти, когда Солнце движется быстрее. У 26 пчёл удалось проверить эту связь в разные дни. Только у 14 знак эффекта совпал в первый и последний подходящие дни. На 343 последующих танцах учёт скорости Солнца снизил медианную ошибку угла с 8,4° до 8,0°. Убедительных признаков постоянного сбоя часов мы не нашли.</p>
+<h2 class="en">3. Learning from other bees</h2><h2 class="ru">3. Можно ли научиться на прошлых танцах?</h2>
+<p class="en">We estimated how far each bee tended to deviate from nearby dancers. For a second test we used known feeders from previous days, always excluding the test feeder. On 526 dances with this calibration, median range error fell from 75.1 to 69.3 m and angular error from 8.6° to 8.2°. The two errors measure different parts of a prediction.</p>
+<p class="ru">Сначала мы оценили, насколько каждая пчела обычно расходится с соседками. Во втором опыте взяли известные координаты кормушек прошлых дней, исключив проверяемую цель. На 526 танцах с такой калибровкой медианная ошибка дальности снизилась с 75,1 до 69,3 м, направления — с 8,6° до 8,2°. Это две составляющие ошибки прогноза.</p>
+<h2 class="en">4. How many metres do we gain?</h2><h2 class="ru">4. Сколько метров удалось выиграть?</h2>
+<div class="scores"><table>
+<thead><tr><th><span class="en">Model · 859 dances</span><span class="ru">Модель · 859 танцев</span></th><th><span class="en">Median</span><span class="ru">Медиана</span></th><th>≤ 100 <span class="en">m</span><span class="ru">м</span></th></tr></thead>
+<tbody id="scores"></tbody>
+</table></div>
+<p class="en">Using only dances for the personal profile, we got closer in 469 cases and farther away in 326. The median gain was 0.86 m. Resampling whole days gave a range from a 2.2 m loss to a 4.2 m gain. Training the distance line only on earlier days left 585 dances and a gain of 0.1 m.</p>
+<p class="ru">С поправкой по одним танцам прогноз приблизился к кормушке в 469 случаях и отдалился в 326. Выигрыш по медиане составил 0,86 м. При повторной выборке целых дней диапазон простирался от потери 2,2 м до выигрыша 4,2 м. Когда дальность тоже учили только на прошлых днях, осталось 585 танцев и выигрыш 0,1 м.</p>
+<p class="en">With known past locations, one shared correction per hive reached 71.1 m. Personal calibration reached 72.1 m, with 588 hits within 100 m versus 577 for the hive correction. The winner depends on the metric. These three hives advertised feeders along a narrow corridor, often one target at a time. We still need a test in a different landscape.</p>
+<p class="ru">С известными прошлыми целями общая поправка для улья дала 71,1 м. Личная поправка дала 72,1 м, зато в радиус 100 м попали 588 прогнозов против 577 с общей поправкой. Выбор зависит от метрики. У трёх ульев кормушки стояли почти на одной линии, и в коротком окне пчёлы часто сообщали об одной цели. Нужна проверка в другом ландшафте.</p>
+<p class="en">We shuffled calibrated profiles among eligible nestmates 1,000 times. The typical median miss rose to 74.2 m. In 54 shuffles the result matched or beat the real assignments. This extra comparison was chosen after seeing the scores.</p>
+<p class="ru">Мы 1 000 раз перемешали готовые поправки между пчёлами одного улья. Типичная медиана выросла до 74,2 м. В 54 случаях результат оказался не хуже, чем с настоящими метками. Эту проверку мы добавили после просмотра результатов.</p>
+<div class="actions">
+<a href="research/individual/bees.csv" download><span class="en">73 bees</span><span class="ru">73 пчелы</span> ↓ CSV</a>
+<a href="research/individual/predictions.csv" download><span class="en">Predictions</span><span class="ru">Прогнозы</span> ↓ CSV</a>
+<a href="https://github.com/astifer/waggle2map/tree/main/research/individual"><span class="en">Code and protocol</span><span class="ru">Код и протокол</span> ↗</a>
+<a href="https://doi.org/10.7294/tnm4-9123">Schürch et al. ↗</a>
+</div>
+</main>
+<script src="research/individual/view.js"></script>
+<script src="web/studies/individual.js"></script>
+</body>
+</html>

@@ -10,7 +10,8 @@ from scipy import ndimage as nd
 
 from fetch_sentinel import valid, BANDS, ROOT
 
-DATA=ROOT/'data'
+RAW=ROOT/'data'
+DATA=ROOT/'docs/data'
 SAT=DATA/'satellite'
 WGS84=Geod(ellps='WGS84')
 ANGLES=np.arange(360)
@@ -19,7 +20,7 @@ TRIALS=9999
 
 
 def calibrations():
-    with (DATA/'calibration.csv').open() as f:
+    with (RAW/'calibration.csv').open() as f:
         feeder=list(csv.DictReader(f))
     t,d=np.array([(float(r['MeanDuration']),float(r['true.distance'])) for r in feeder]).T
     ids=np.array([r['HiveID']+'-'+r['BeeID'] for r in feeder])
@@ -64,7 +65,7 @@ def distances(mask):
 
 def evaluate_site(s,rows,params,results):
     name=s['site']
-    data=np.load(SAT/(name+'.npz'))
+    data=np.load(RAW/'satellite'/(name+'.npz'))
     bands=np.stack([data['scene_'+b] for b in BANDS])
     clear,yellow,ndyi=masks(bands,data['scene_SCL'])
     rgb(bands,SAT/(name+'.jpg'))

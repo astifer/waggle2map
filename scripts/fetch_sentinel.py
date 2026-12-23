@@ -27,7 +27,7 @@ def get(url):
     return reply.json()
 
 def sites():
-    with (ROOT/'data/observations.csv').open() as f:
+    with (ROOT/'docs/data/observations.csv').open() as f:
         return {(r['site'],r['date']):(float(r['lon']),float(r['lat'])) for r in csv.DictReader(f)
                 if r['area']=='Rural' and r['date']<'2017-06-01' and r['bearing']}
 
@@ -149,4 +149,4 @@ if __name__=='__main__':
             for band in BANDS+['SCL']:
                 arrays[key+'_'+band]=np.load(CACHE/f"{r['site']}-{r[key]}-{band}.npy")
         np.savez_compressed(dest/(r['site']+'.npz'),**arrays)
-    (dest/'scenes.json').write_text(json.dumps(records,indent=2))
+    (ROOT/'docs/data/satellite/scenes.json').write_text(json.dumps(records,indent=2))

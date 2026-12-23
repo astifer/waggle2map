@@ -4,7 +4,7 @@ import unittest
 from collections import Counter
 import numpy as np
 from scipy.spatial.distance import cdist
-from analyze import HERE,read_data,build,case,targets,score
+from analyze import PUBLIC, HERE,read_data,build,case,targets,score
 from models import Batch,infer,temporal
 
 
@@ -13,7 +13,7 @@ class Sources(unittest.TestCase):
     def setUpClass(cls):
         cls.d = read_data()
         cls.batches = list(build(cls.d))
-        cls.scenes = json.loads((HERE/'scenes.js').read_text().split('=',1)[1].strip().rstrip(';'))
+        cls.scenes = json.loads((PUBLIC/'scenes.js').read_text().split('=',1)[1].strip().rstrip(';'))
 
     def test_cases(self):
         self.assertEqual(Counter(a for a,_,_,_ in self.batches),
@@ -68,7 +68,7 @@ class Sources(unittest.TestCase):
             self.assertEqual(x['time'],y['time'])
 
     def test_export(self):
-        with (HERE/'scores.csv').open() as f:
+        with (PUBLIC/'scores.csv').open() as f:
             rows = {(a['code'],a['model']):a for a in csv.DictReader(f) if not a['suite'].endswith('_alt')}
         for s in self.scenes:
             for name,m in s['models'].items():

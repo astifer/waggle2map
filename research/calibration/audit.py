@@ -154,7 +154,7 @@ def clustered(y, groups):
     return np.quantile(wins[choice].sum(axis=1) / n[choice].sum(axis=1), [0.025, 0.975])
 
 
-def bench(frame, info, table, out):
+def bench(frame, info, table, out, public):
     rows = []
     va = frame[frame["sample"] == "Virginia"]
     a, b = np.polyfit(va.m, va.sec, 1)
@@ -227,7 +227,7 @@ def bench(frame, info, table, out):
     by_distance.to_csv(
         out / "germany_by_distance.csv", index=False, float_format="%.6f"
     )
-    df.to_csv(out / "benchmark.csv", index=False, float_format="%.8f")
+    df.to_csv(public / "benchmark.csv", index=False, float_format="%.8f")
     print(
         df.pivot(index="sample", columns="model", values="median_abs_m")
         .round(1)
@@ -280,7 +280,7 @@ def ll(row, x):
     return total
 
 
-def archive(paths, out):
+def archive(paths, public):
     with ZipFile(paths["wg.zip"]) as z:
         name = next(n for n in z.namelist() if n.endswith("/inst/publication.tar.gz"))
         plain = z.read(name)
@@ -348,7 +348,7 @@ def archive(paths, out):
     assert len(df[(df.model == "collective") & df.duration_aic_winner]) == 16
     assert df.abs_diff.max() < 0.04
     assert ((df.calc_dist_ll - df.saved_ll).abs() > 1).all()
-    df.to_csv(out / "likelihood.csv", index=False, float_format="%.10f")
+    df.to_csv(public / "likelihood.csv", index=False, float_format="%.10f")
     print(
         "n differences",
         df.loc[df.n_input != df.n_in_paper, ["site", "n_input", "n_in_paper"]],
@@ -365,17 +365,18 @@ def main():
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
     paths = inputs(args.cache, args.download)
-    archive(paths, out)
+    public = HERE.parents[1] / "docs/research/calibration" if out == HERE else out
+    archive(paths, public)
     frame, info, sim = from_r(paths)
     print(info)
     (out / "coefficients.json").write_text(json.dumps(info, indent=2) + "\n")
     t = frame.sec.to_list() + [0.17, 0.5, 1.0, 1.55, 1.8, 2.0]
-    observations = HERE.parents[1] / "data/observations.csv"
+    observations = HERE.parents[1] / "docs/data/observations.csv"
     if observations.exists():
         t += pd.read_csv(observations).seconds.to_list()
     lookup_table = lookup(sim, t)
     lookup_table.to_csv(out / "decoder.csv", index=False)
-    bench(frame, info, lookup_table, out)
+    bench(frame, info, lookup_table, out, public)
 
 
 if __name__ == "__main__":

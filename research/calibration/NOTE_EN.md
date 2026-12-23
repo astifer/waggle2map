@@ -1,6 +1,6 @@
 # Is the calibration in `calc_dist()` applied in the intended direction?
 
-[Reproduction script](audit.py) · [Feeder comparisons](benchmark.csv) · [Site likelihoods](likelihood.csv) · [Full audit in Russian](README.md)
+[Reproduction script](audit.py) · [Feeder comparisons](../../docs/research/calibration/benchmark.csv) · [Site likelihoods](../../docs/research/calibration/likelihood.csv) · [Full audit in Russian](README.md)
 
 The [v1.0.0 helper](https://github.com/joseph-palmer/wagglefit/blob/8036a7b3f50d969b5faec215c24e9c059a53bd95/R/utils.R#L33-L50) documents a duration in seconds and a distance in kilometres. Its [unit tests](https://github.com/joseph-palmer/wagglefit/blob/8036a7b3f50d969b5faec215c24e9c059a53bd95/tests/testthat/test-utils.R#L1-L11) expect 2.654 km for 1.8 s.
 

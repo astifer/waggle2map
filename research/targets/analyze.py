@@ -8,6 +8,7 @@ import numpy as np
 from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
+PUBLIC = HERE.parents[1] / 'docs/research/targets'
 RAW = HERE / 'raw'
 FILES = {
     'cal.csv': 'd8ebd8dad67bc2ed205b900332e4de851a1f33dc5316e11c132aa759e9badf8d',
@@ -208,7 +209,7 @@ def main():
     for name, digest in FILES.items():
         assert hashlib.sha256((RAW/name).read_bytes()).hexdigest()==digest
     report,chart = {},{}
-    with (HERE/'predictions.csv').open('w',newline='') as f:
+    with (PUBLIC/'predictions.csv').open('w',newline='') as f:
         writer = csv.writer(f,lineterminator='\n')
         for va,region,data in ((True,'VA',virginia()),(False,'DE',germany())):
             report[region],pr = evaluate(data,va)
@@ -218,7 +219,7 @@ def main():
                 report[region]['history'] = {str(w):temporal(data,w)[0] for w in [5,20]}
                 hist, single, smooth, counts = temporal(data,10)
                 report[region]['history']['10'] = hist
-                with (HERE/'history.csv').open('w',newline='') as out:
+                with (PUBLIC/'history.csv').open('w',newline='') as out:
                     h = csv.writer(out,lineterminator='\n')
                     h.writerow(['dance','n','single_e','single_n','recent_e','recent_n','single_miss','recent_miss'])
                     for key,n,a,b,v in zip(data['key'],counts,single,smooth,data['truth']):
@@ -234,7 +235,7 @@ def main():
         d = germany(**{flag:True})
         report['DE'][flag] = score(d,predict(d,False))
     (HERE/'results.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
-    (HERE/'points.js').write_text('const TARGETS='+json.dumps(chart,separators=(',',':'),allow_nan=False)+';\n')
+    (PUBLIC/'points.js').write_text('const TARGETS='+json.dumps(chart,separators=(',',':'),allow_nan=False)+';\n')
     for r,d in report.items():
         print(r,'angle',d['angle_median'],'ranges',d['ranges'])
         for k,m in d['models'].items():

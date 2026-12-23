@@ -2,7 +2,7 @@ import csv
 import json
 import unittest
 import numpy as np
-from verify import DATA,SAT,calibrations,distances,masks,pixels,compare
+from verify import RAW,SAT,calibrations,distances,masks,pixels,compare
 
 
 class Satellite(unittest.TestCase):
@@ -33,7 +33,7 @@ class Satellite(unittest.TestCase):
             self.assertGreaterEqual(s['clear'],.70)
             x,y=pixels(s,s['lon'],s['lat'])
             self.assertTrue(abs(x-250)<=.5 and abs(y-250)<=.5)
-            with np.load(SAT/(s['site']+'.npz')) as archive:
+            with np.load(RAW/'satellite'/(s['site']+'.npz')) as archive:
                 for key in archive.files:
                     self.assertEqual(archive[key].shape,(500,500))
             for points in s['models'].values():

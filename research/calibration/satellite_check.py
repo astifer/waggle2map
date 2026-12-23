@@ -30,7 +30,7 @@ def main():
     table = []
     for s in report["sites"]:
         name = s["site"]
-        raw = np.load(v.SAT / (name + ".npz"))
+        raw = np.load(v.RAW / "satellite" / (name + ".npz"))
         clear, yellow, _ = v.masks(
             np.stack([raw["scene_" + b] for b in v.BANDS]), raw["scene_SCL"]
         )

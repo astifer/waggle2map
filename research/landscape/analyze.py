@@ -9,6 +9,7 @@ from scipy.ndimage import binary_dilation
 from pyproj import Transformer
 
 HERE = Path(__file__).resolve().parent
+PUBLIC = HERE.parents[1] / 'docs/research/landscape'
 SRC = HERE.parent/'targets'
 TRANSFORM = Transformer.from_crs(32147,32617,always_xy=True)
 BACK = Transformer.from_crs(32617,32147,always_xy=True)
@@ -181,7 +182,7 @@ def main():
         age=a['age'][30:230,30:230]
         report['coverage'][day]=dict(usable=float(np.mean(age>0)),age_median=float(np.median(age[age>0])),
                                      days=np.unique(age[age>0]).tolist())
-    with (HERE/'predictions.csv').open('w',newline='') as f:
+    with (PUBLIC/'predictions.csv').open('w',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow(['dance','date','hive','feeder','window','east','north','coverage']+
                    [f'{k}_{col}' for k in MODELS for col in ['east','north','miss']])

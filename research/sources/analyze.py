@@ -11,19 +11,21 @@ from scipy.spatial.distance import cdist
 from models import Batch, infer, temporal
 
 HERE = Path(__file__).resolve().parent
+PUBLIC = HERE.parents[1] / 'docs/research/sources'
 DATA = HERE.parent/'targets'
+PREDICTIONS = PUBLIC.parent/'targets/predictions.csv'
 SEED = 502621
 
 
 def read_data():
-    checks = {'raw/cal.csv':'d8ebd8dad67bc2ed205b900332e4de851a1f33dc5316e11c132aa759e9badf8d',
-              'predictions.csv':'40d49663e2d22fc20be2148ba8010b070bbfd2c5667e6e5b60fe7ff58fa88dcb'}
+    checks = {DATA/'raw/cal.csv':'d8ebd8dad67bc2ed205b900332e4de851a1f33dc5316e11c132aa759e9badf8d',
+              PREDICTIONS:'40d49663e2d22fc20be2148ba8010b070bbfd2c5667e6e5b60fe7ff58fa88dcb'}
     for name,sha in checks.items():
-        if hashlib.sha256((DATA/name).read_bytes()).hexdigest()!=sha:
+        if hashlib.sha256(name.read_bytes()).hexdigest()!=sha:
             raise ValueError(f'Expected Research 04 input {name}')
     with (DATA/'raw/cal.csv').open() as f:
         va = list(csv.DictReader(f))
-    with (DATA/'predictions.csv').open() as f:
+    with PREDICTIONS.open() as f:
         de = [a for a in csv.DictReader(f) if a['study']=='DE' and a['station']!='F6']
     assert len(va)==859 and len(de)==1590
     rows = []
@@ -183,13 +185,14 @@ def main():
     for file,head,body in [('scores',list(results[0]),[list(r.values()) for r in results]),
                            ('members',['code','record','minutes'],members),
                            ('coordinates',['code','suite','model','kind','index','east_m','north_m'],coords)]:
-        with (HERE/(file+'.csv')).open('w',newline='') as f:
+        dest = HERE if file == 'members' else PUBLIC
+        with (dest/(file+'.csv')).open('w',newline='') as f:
             w = csv.writer(f,lineterminator='\n')
             w.writerow(head)
             w.writerows(body)
     summary = summarise(results)
     (HERE/'results.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
-    (HERE/'scenes.js').write_text('const SCENES='+json.dumps(charts,separators=(',',':'),allow_nan=False)+';\n')
+    (PUBLIC/'scenes.js').write_text('const SCENES='+json.dumps(charts,separators=(',',':'),allow_nan=False)+';\n')
     for suite,s in summary.items():
         print(suite,'count/full/all50/loss')
         for model,m in s.items():

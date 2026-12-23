@@ -1,13 +1,13 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="figures/cover.png">
-  <img src="figures/cover-en.gif" alt="waggle2map — Can we find flowers by watching honeybees dance?" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/figures/cover.png">
+  <img src="docs/figures/cover-en.gif" alt="waggle2map — Can we find flowers by watching honeybees dance?" width="100%">
 </picture>
 
 On April 18, 2017, honeybees at a hive in southeast England performed five recorded dances. Four pointed toward a strip of farmland about a kilometre south of the hive. The next day, a satellite passed overhead.
 
 **All four locations fell within 60 metres of yellow vegetation visible from space.** Cloud cover and other image gaps left too little of the area around the fifth location to score it.
 
-![The same four estimated destinations over Sentinel-2 imagery from April 19 and June 18, 2017.](figures/map.png)
+![The same four estimated destinations over Sentinel-2 imagery from April 19 and June 18, 2017.](docs/figures/map.png)
 
 *The orange dots mark locations decoded from the April dances. The lines show bearings from hive BEL. The June image shows the same coordinates two months later. Contains modified Copernicus Sentinel data (2017).*
 
@@ -19,7 +19,7 @@ We started with [2,827 dances from 20 hives](https://zenodo.org/records/13736476
 
 We counted a match when a destination landed within 200 metres of a patch of yellow vegetation. Then we rotated each hive’s entire set of directions together, keeping the distances and the angles between dances intact.
 
-![Six of 74 dances matched, compared with 2.4% expected under random directions. Without BEL, two of 70 matched, compared with 0.6% expected.](figures/rates.png)
+![Six of 74 dances matched, compared with 2.4% expected under random directions. Without BEL, two of 70 matched, compared with 0.6% expected.](docs/figures/rates.png)
 
 **Six of 74 dances matched.** Random directions yielded an average of 1.76 matches. All six came from just two hives on two days. After removing BEL, the remaining two matches were consistent with chance (one-sided rotation test, *p* = 0.182, up from 0.041).
 
@@ -50,11 +50,13 @@ In [Research 05](research/sources/README.md), we mixed Virginia dances and withh
 
 In [Research 06](research/landscape/README.md), hive history cut the median miss from 91.5 to 76.7 m. Adding Sentinel-2 greenness brought it to 78.1 m. We measured errors against syrup feeders. Visits to individual flowers remain unverified.
 
+In [Research 07](research/individual/README.md), we tracked 73 marked bees. Adding individual profiles learned from dances to hive history reduced the median miss from 76.7 to 75.8 m. With known feeders from earlier days, we got 72.1 m for personal profiles and 71.1 m for a shared hive correction.
+
 ## Explore the evidence
 
-To work offline, download and extract the repository. Try **[demo.html](demo.html)** to guess the feeder location from a dance. Open **[satellite.html](satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[map.html](map.html)** to explore all 20 hives.
+To work offline, download and extract the repository. Try **[docs/demo.html](docs/demo.html)** to guess the feeder location from a dance. Open **[docs/satellite.html](docs/satellite.html)** in a browser to compare April and June, turn off the colour mask, or switch distance models. Open **[docs/map.html](docs/map.html)** to explore all 20 hives.
 
-[Map guide (Russian)](docs/GUIDE_RU.md) · [Study protocol (Russian)](docs/SATELLITE.md) · [Dance-level results](data/satellite/matches.csv) · [Scene selection](data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
+[Map guide (Russian)](docs/GUIDE_RU.md) · [Study protocol (Russian)](docs/SATELLITE.md) · [Dance-level results](docs/data/satellite/matches.csv) · [Scene selection](docs/data/satellite/scenes.json) · [Analysis code](scripts/verify.py)
 
 To reproduce the satellite analysis from the included image windows, run the following commands with [uv](https://docs.astral.sh/uv/).
 
@@ -81,7 +83,8 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 - [Error in metres · 13 feeder positions](https://astifer.github.io/waggle2map/research-04.html)
 - [Counting and locating hidden feeders](https://astifer.github.io/waggle2map/research-05.html)
 - [Dances, hive history and Sentinel-2](https://astifer.github.io/waggle2map/research-06.html)
+- [Individual bee profiles](https://astifer.github.io/waggle2map/research-07.html)
 - [Data and methods](https://astifer.github.io/waggle2map/methods.html)
-- [Dance observations (CSV)](data/observations.csv)
+- [Dance observations (CSV)](docs/data/observations.csv)
 - [Map of 20 hives (Russian)](https://astifer.github.io/waggle2map/map.html)
 - [Satellite viewer for 8 sites (Russian)](https://astifer.github.io/waggle2map/satellite.html)

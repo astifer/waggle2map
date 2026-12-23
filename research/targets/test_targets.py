@@ -2,7 +2,7 @@ import csv
 import json
 import unittest
 import numpy as np
-from analyze import HERE, folds, past, virginia, germany, predict, temporal
+from analyze import PUBLIC, HERE, folds, past, virginia, germany, predict, temporal
 
 
 class Targets(unittest.TestCase):
@@ -52,7 +52,7 @@ class Targets(unittest.TestCase):
         np.testing.assert_allclose(smooth[n==1],single[n==1])
 
     def test_distances(self):
-        with (HERE/'predictions.csv').open() as f:
+        with (PUBLIC/'predictions.csv').open() as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows),3262)
         for r in rows:
