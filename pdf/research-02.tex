@@ -1,0 +1,319 @@
+% Research 02. Build with XeLaTeX in a fresh temporary directory (README.md).
+% The format-research-paper template is embedded under a distinct name
+% to avoid a collision with the obsolete paper.sty in TeX Live.
+\begin{filecontents*}[nowarn]{w2m-paper.sty}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{w2m-paper}
+\newif\ifpaperenglish
+\DeclareOption{english}{\paperenglishtrue}
+\ProcessOptions\relax
+
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage[letterpaper,hmargin=1.5in,top=81.86bp,textheight=9in,
+  headheight=14pt,headsep=42.91bp,footskip=30pt]{geometry}
+\RequirePackage{fontspec}
+\setmainfont{Tempora}[
+  Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\ifpaperenglish
+  \RequirePackage[english]{babel}
+  \newfontface\paperheads{STIXTwoText-Regular.otf}[Letters=SmallCaps,Script=Latin]
+\else
+  \RequirePackage[english,russian]{babel}
+  \newfontface\paperheads{STIXTwoText-Regular.otf}[Letters=SmallCaps,Script=Cyrillic]
+  \addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\fi
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{graphicx,booktabs,array,enumitem}
+\RequirePackage[table]{xcolor}
+\RequirePackage{caption,titlesec,fancyhdr}
+\definecolor{paperblue}{HTML}{CBDBFA}
+\definecolor{paperlink}{HTML}{C2185B}
+\definecolor{papergray}{gray}{0.50}
+\newcommand{\best}[1]{\cellcolor{paperblue}\textbf{#1}}
+\newcommand{\uncertainty}[1]{\,{\fontsize{7}{8}\selectfont\color{papergray}\(\pm #1\)}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{10}{11}%
+  \abovedisplayskip 7pt plus 2pt minus 2pt
+  \abovedisplayshortskip 3pt plus 2pt
+  \belowdisplayshortskip 4pt plus 2pt
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{22pt plus 2pt minus 3pt}
+\setlength{\floatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.1}
+\setlist[itemize]{leftmargin=2em,itemsep=3pt,parsep=0pt,topsep=4pt,label=\(\bullet\)}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+
+% Служебная строка необязательна. Пустое значение убирает и линию.
+\newcommand{\paperstatus}[1]{\gdef\paper@status{#1}}
+\paperstatus{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\normalfont\normalsize\paper@status}
+\fancyfoot[C]{\normalfont\normalsize\thepage}
+\renewcommand{\headrulewidth}{%
+  \ifx\paper@status\@empty 0pt\else\ifodd\value{page}0.4pt\else 0pt\fi\fi}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\papertitle}[1]{%
+  \par\begingroup
+    \setlength{\parskip}{0pt}\raggedright
+    \fontsize{17.28}{20}\selectfont\paperheads
+    \hyphenpenalty=10000 #1\par
+  \endgroup\nobreak}
+\newcommand{\paperauthors}[1]{%
+  \par\nobreak\vspace{14pt}%
+  {\raggedright\normalfont\normalsize\bfseries #1\par}\nobreak}
+\newcommand{\paperaffiliation}[1]{%
+  \par\nobreak
+  {\raggedright\setlength{\parskip}{1pt}\normalfont\fontsize{9}{11}\selectfont #1\par}\nobreak}
+\renewenvironment{abstract}{%
+  \par\nobreak\vspace{25pt}%
+  \begingroup\setlength{\parskip}{0pt}%
+  {\centering\fontsize{12}{14}\selectfont\paperheads\abstractname\par}%
+  \nobreak\vspace{14pt}%
+  \leftskip=.5in\rightskip=.5in\noindent\ignorespaces
+}{\par\endgroup\vspace{12pt}}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\paperheads}
+  {\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{10}{11}\selectfont\paperheads}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}
+  {}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{0pt}{.5em}
+\setcounter{secnumdepth}{2}
+
+\DeclareCaptionFont{paperfigure}{\fontsize{9}{10}\selectfont}
+\captionsetup{justification=justified,singlelinecheck=false,
+  format=plain,labelfont=normalfont,labelsep=period,skip=9pt}
+\captionsetup[figure]{position=bottom,font=paperfigure}
+\captionsetup[table]{position=top,font=normalsize}
+\setlength{\tabcolsep}{4pt}
+\setlength{\heavyrulewidth}{.8pt}
+\setlength{\lightrulewidth}{.5pt}
+\newcommand{\tabularsize}{\fontsize{9}{10.5}\selectfont}
+\theoremstyle{plain}
+\newtheorem{claim}{\ifpaperenglish Proposition\else Утверждение\fi}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[claim]{\ifpaperenglish Definition\else Определение\fi}
+\endinput
+\end{filecontents*}
+\RequirePackage{fix-cm}
+\documentclass[10pt,letterpaper,twoside]{article}
+\usepackage[english]{w2m-paper}
+\usepackage{tikz}
+\usepackage[colorlinks=true,allcolors=paperlink,bookmarksopen]{hyperref}
+\newcommand{\articleauthor}{Artem Pereverzev}
+\hypersetup{
+  pdfauthor={\articleauthor},
+  pdflang={en},
+  pdftitle={A calibration check for honeybee dance decoding in wagglefit v1.0.0},
+  pdfsubject={Distance calibration in honeybee waggle dance decoding},
+  pdfkeywords={honeybee, waggle dance, distance calibration, wagglefit}}
+
+% Shared monochrome conventions for both plots.
+\tikzset{
+  chart/.style={every node/.style={inner sep=0pt,outer sep=0pt,
+    font=\fontsize{9.5}{11}\selectfont}},
+  axis/.style={line width=.6pt},
+  helper/.style={fill=black,draw=black,line width=.75pt},
+  inverse/.style={fill=white,draw=black,line width=.95pt}}
+\newcommand{\plotmark}[2]{\draw[#1] #2 circle[radius=2.5pt];}
+
+% Numeric citations link to the corresponding entry in the source list.
+\newcommand{\source}[3]{\item[\hypertarget{src-#1}{[#1]}]#2\\\ignorespaces#3}
+\newcommand{\src}[1]{\hyperlink{src-#1}{[#1]}}
+
+\begin{document}
+\papertitle{A calibration check for honeybee\\dance decoding in wagglefit v1.0.0}
+\paperauthors{\articleauthor}
+
+\begin{abstract}
+The R function calc\_dist() in wagglefit v1.0.0 estimates distance using a
+formula developed to predict waggle-run duration. In a German feeder
+experiment with 56 bees, inverting the equation reduced median absolute
+distance error from 1,323~m to 146~m. The published site analysis used
+durations directly. We recovered the same model choice at all 20 sites.
+\end{abstract}
+
+\section{Which variable does the equation predict?}
+Schürch et al.~\src{1} modelled the duration of a waggle run in seconds, \textit{t},
+given the distance in kilometres, \textit{d}. We matched 859 Virginia observations
+to the archived model data by checking bee identifiers and durations in row
+order. Restoring the original distance scale gave the following fixed-effects
+relationship.
+\begin{equation}
+  t = 0.16973856 + 1.37955611 \times d
+\end{equation}
+The intercept is in seconds and the slope is in seconds per kilometre.
+The rounded equation predicts a 1.55~s run for a feeder 1~km away. The
+archived simulations average 1.545~s at that distance. The helper~\src{2}
+uses \(d=0.17+1.38\times t\), which gives 2.309~km for a 1.55~s run.
+The inverse, \(d=(t-0.17)/1.38\), returns 1~km.
+Figure~\ref{fig:conversion} shows both conversions for non-negative distances.
+
+\begin{figure}[ht]
+\centering
+\refstepcounter{figure}\label{fig:conversion}%
+\begin{tikzpicture}[chart,x=136pt,y=58.5pt]
+  \draw[axis] (0,4) -- (0,0) -- (2.5,0);
+  \foreach \v in {0,...,4}{
+    \draw[axis] (0,\v) -- ++(-3pt,0) node[left=4pt] {\v};
+  }
+  \foreach \t in {0,0.5,1,1.5,2,2.5}{
+    \draw[axis] (\t,0) -- ++(0,-3pt) node[below=4pt] {\t};
+  }
+  \node[rotate=90,yshift=27pt] at (0,2) {Decoded distance (km)};
+  \node[below=22pt] at (1.25,0) {Waggle-run duration (s)};
+
+  \draw[line width=1.1pt] (0,.17) -- (2.5,{.17+1.38*2.5});
+  \draw[line width=1.1pt,dash pattern=on 5pt off 2.5pt]
+    (.17,0) -- (2.5,{(2.5-.17)/1.38});
+  \node[anchor=east] at (2.45,3.79) {\textbf{Helper}};
+  \node[anchor=east] at (2.45,1.91) {\textbf{Inverse}};
+  \draw[line width=.55pt,dash pattern=on 1.4pt off 2.4pt]
+    (1.55,0) -- (1.55,3.65);
+  \node at (1.55,3.85) {\textbf{1.55 s}};
+  \foreach \value/\style/\distance in {2.309/helper/2.309,1/inverse/1.000}{
+    \fill[white] (1.55,\value) circle[radius=4.2pt];
+    \plotmark{\style}{(1.55,\value)}
+    \node[right=9pt,yshift=-7pt] at (1.55,\value) {\textbf{\distance~km}};
+  }
+\end{tikzpicture}
+\end{figure}
+
+\clearpage
+\section{Testing the two conversions}
+Kohl and Rutschmann~\src{3} selected one dance from each of 56 bees trained to
+feeders along a single route in Germany. We used the recorded waggle-run
+duration for each bee and kept both formulas fixed. We measured the absolute
+difference between estimated and known distance in metres. This measure
+excludes directional error.
+
+The inverse gave a smaller absolute error for every one of the 56 bees.
+Figure~\ref{fig:errors} compares the medians at each feeder distance.
+Across all 56 dances, the median absolute error was 1,323.0~m for the
+helper and 145.7~m for the inverse. Distances with more bees carry more
+weight in this pooled median.
+
+\begin{figure}[ht]
+\centering
+\refstepcounter{figure}\label{fig:errors}%
+\begin{tikzpicture}[chart,x=.185pt,y=.13pt]
+  \draw[axis] (0,1800) -- (0,0) -- (1800,0);
+  \foreach \m in {0,400,...,1600}{
+    \draw[axis] (0,\m) -- ++(-3pt,0) node[left=4pt]
+      {\pgfmathprintnumber[assume math mode,1000 sep={,}]{\m}};
+  }
+  \node[rotate=90,yshift=40pt] at (0,900) {Median absolute error (m)};
+  \node[below=22pt] at (900,0) {Feeder distance (m)};
+
+  % research/calibration/germany_by_distance.csv, displayed to 0.1 m.
+  % Feeder distance / bees / median helper error / median inverse error.
+  \foreach \dist/\bees/\old/\inv in {
+    100/5/573.7/41.3,   300/6/949.9/143.8,  500/5/981.0/65.2,
+    700/7/1084.6/203.6, 900/5/1498.7/147.1, 1100/6/1395.3/110.9,
+    1300/7/1547.2/31.9, 1500/8/1436.9/192.0, 1700/7/1609.5/174.6}{
+    \draw[axis] (\dist,0) -- ++(0,-3pt) node[below=4pt]
+      {\pgfmathprintnumber[assume math mode,1000 sep={,}]{\dist}};
+    \plotmark{helper}{(\dist,\old)}
+    \plotmark{inverse}{(\dist,\inv)}
+  }
+  \plotmark{helper}{(120,1630)}
+  \node[right=8pt] at (120,1630) {\textbf{Helper}};
+  \plotmark{inverse}{(120,1500)}
+  \node[right=8pt] at (120,1500) {\textbf{Inverse}};
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Does any one distance drive the result?}
+We omitted one distance at a time in a post hoc check. Across the nine
+exclusions, median error ranged from 1,244 to 1,396~m for the helper and 133
+to 151~m for the inverse. Giving each distance equal weight yielded mean
+absolute errors of 1,274 and 145~m, respectively.
+
+For each bee, we subtracted the inverse error from the helper error.
+The median of these 56 paired reductions was 1,156~m. It differs from the
+gap between the two pooled medians. We excluded the Virginia and Sussex
+data used in the original calibration.
+
+\clearpage
+\section{What changes for the published study?}
+Palmer et al.~\src{4} compared collective and individual foraging models. Their
+notebook fits the site models to durations in seconds. We evaluated both
+likelihoods at the archived parameter values and compared models using the
+Akaike information criterion (AIC).
+
+\begin{table}[ht]
+\caption{\textbf{The lower-AIC model matched the published choice at all 20 sites.}}
+\centering\tabularsize
+\begin{tabular}{@{}l@{\qquad}r@{\qquad}r@{}}
+\toprule
+\textbf{Preferred model} & \textbf{Published count} & \textbf{Recalculated count}\\
+\midrule
+Collective & \textbf{16} & \textbf{16}\\
+Individual & \textbf{4} & \textbf{4}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest absolute difference from a stored log-likelihood was 0.0323.
+At site SOM the archive filter retained 112 records, while the published
+table lists 113. This discrepancy remains unresolved. We did not refit the
+models or check the pooled analysis.
+
+\subsection{Implications for mapping}
+The release test expects 2.654~km for a 1.8~s waggle run~\src{2}. An additional
+test could encode several known distances and apply the inverse to check
+that each distance is recovered. The present audit concerns v1.0.0 only.
+
+The inverse has limits. It gives negative distances below 0.17~s, a range
+absent from the German sample. Kohl and Rutschmann observed nonlinearity~\src{3},
+and this single route cannot establish a universal decoder. Probabilistic
+mapping also requires assumptions about distance frequencies and uncertainty.
+The simulations in~\src{1} provide one approach.
+
+\section*{Sources and reproducibility}
+\addcontentsline{toc}{section}{Sources and reproducibility}
+\begin{description}[leftmargin=1.8em,labelwidth=1.8em,labelsep=0pt,
+  font=\normalfont,align=left,itemsep=3pt,parsep=0pt,topsep=3pt]
+\source{1}{Schürch et al. (2019). Dismantling Babel. Creation of a universal
+calibration for honey bee waggle dance decoding. Animal Behaviour.}{
+  \href{https://www.sciencedirect.com/science/article/pii/S000334721930017X}{Article}\quad
+  \href{https://doi.org/10.7294/tnm4-9123}{Model and data}}
+\source{2}{Palmer et al. wagglefit v1.0.0. Archived R package.}{
+  \href{https://doi.org/10.5281/zenodo.13736476}{Zenodo}\quad
+  \href{https://github.com/joseph-palmer/wagglefit/blob/8036a7b3f50d969b5faec215c24e9c059a53bd95/R/utils.R\#L33-L50}{Source code}}
+\source{3}{Kohl \& Rutschmann (2021). Honey bees communicate distance via
+non-linear waggle duration functions.}{
+  \href{https://doi.org/10.7717/peerj.11187}{PeerJ 9, e11187}\quad
+  \href{https://pmc-oa-opendata.s3.amazonaws.com/PMC8029670.1/peerj-09-11187-s001.csv}{Supplement 1}}
+\source{4}{Palmer et al. (2024). Foraging distance distributions reveal how
+honeybee waggle dance recruitment varies with landscape. Communications Biology.}{
+  \href{https://doi.org/10.1038/s42003-024-06987-9}{Article and supplementary tables}}
+\end{description}
+
+This exploratory reanalysis uses public observations. The scripts verify
+input checksums.\\
+\textbf{\href{https://github.com/astifer/waggle2map/tree/380b76c12d15521c8a37b3d5932ae630de9e5dad/research/calibration}{Analysis code}\quad
+\href{https://github.com/joseph-palmer/wagglefit/issues/26}{GitHub issue 26}}\par
+\textbf{AI disclosure.} OpenAI Codex assisted with study design, source
+inspection, programming, analysis, sensitivity checks, figure preparation
+and manuscript writing.
+\end{document}
